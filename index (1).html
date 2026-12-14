@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Culture ROADmap Individual Profile</title>
+<script src="config.js" onerror="void 0"></script>
+<meta name="claude:search" content="A prototype website for Culture ROADmap with a landing page explaining the four culture styles, the ROAD framework and an organization offering, plus the Individual Profile, a short workplace culture assessment. A person picks the statements most and least like their best workplace, rates their own habits, sorts culture words, and gets a full report on their culture style, blend, drains, friction points and health habits. Deep green header with a clean white survey card, similar to a DiSC style profile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1726);--ink:light-dark(#1F3556,#e6ebf3);--soft:light-dark(#5A6475,#a8b2c3);--line:light-dark(#E3E8F0,#2a3548);--card:light-dark(#ffffff,#162033);--g:#1F3556;--gl:light-dark(#EEF1F6,#1b273b);--lime:#C9CF7E;--coral:#ED842D;--pick:light-dark(#1F3556,#a9b8dc);--pickink:light-dark(#ffffff,#0f1726);--purple:light-dark(#6B5BA6,#a99be0);--olive:#A5AE55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",Avenir,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Nunito Sans",Avenir,sans-serif;line-height:1.1;margin:0 0 .4em}
+button{font:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.w2{max-width:1180px;margin:0 auto;padding:0 20px}
+.top{background:var(--g);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.top .w2{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{font-family:"Nunito Sans",Avenir,sans-serif;font-weight:700;font-size:20px;color:#fff;text-decoration:none}
+.top nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.top nav a{color:#d6db9c;text-decoration:none;font-size:15px}
+.top nav a.go{background:var(--lime);color:var(--g);font-weight:600;padding:9px 16px;border-radius:8px}
+@media(max-width:700px){.top nav a:not(.go){display:none}}
+</style>
+<div class="top"><div class="w2"><a class="logo" href="#home">Culture ROADmap</a>
+<nav><a href="#how">How it works</a><a href="#styles">The four styles</a><a href="#organizations">For organizations</a><a class="go" href="#assessment">Take the assessment</a></nav></div></div>
+
+<div id="landing">
+<style>
+.hero2{background:var(--g);color:#fff;padding:48px 0 64px}
+.hero2 .w2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+@media(max-width:820px){.hero2 .w2{grid-template-columns:minmax(0,1fr)}}
+.hero2 h1{font-size:clamp(36px,5.6vw,54px);line-height:1.05;margin:0 0 18px}
+.hero2 p{color:#d3d9e8;font-size:18px;max-width:52ch;margin:0 0 26px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.cta1{background:var(--lime);color:var(--g);font-weight:600;padding:14px 22px;border-radius:8px;text-decoration:none}
+.cta2{color:#fff;border:1px solid rgba(255,255,255,.4);padding:13px 21px;border-radius:8px;text-decoration:none}
+.small{font-size:14px;color:#a9b4cc;margin-top:16px}
+.map{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.map div{border-radius:14px;padding:22px 20px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end}
+.map b{font-family:"Nunito Sans",Avenir,sans-serif;font-size:24px;display:block}
+.map span{font-size:14px;opacity:.85}
+.m1{background:#6B5BA6;color:#fff}.m2{background:#ED842D;color:#1F3556}.m3{background:#2E7D86;color:#fff}.m4{background:#A5AE55;color:#1F3556}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:#a9b4cc;margin-top:10px}
+</style>
+<section class="hero2"><div class="w2">
+<div>
+<h1>Find the culture where you do your best work.</h1>
+<p>Culture ROADmap is a 10-minute assessment that shows your culture style, what drains you, and how your everyday actions shape the people around you.</p>
+<div class="ctas"><a class="cta1" href="#assessment">Take the assessment</a><a class="cta2" href="#sample">See a sample report</a></div>
+<div class="small">Developed by Jan Johnson and Travis Lozier of Jordan Johnson, Inc.</div>
+</div>
+<div><div class="map">
+<div class="m1"><b>Connected</b><span>Trust, belonging, collaboration</span></div>
+<div class="m2"><b>Pioneering</b><span>Innovation, agility, smart risk</span></div>
+<div class="m3"><b>Steady</b><span>Process, reliability, discipline</span></div>
+<div class="m4"><b>Driven</b><span>Results, accountability, pace</span></div>
+</div><div class="axis"><span>Focus on people</span><span>Focus on results</span></div></div>
+</div></section>
+
+<style>
+.sec{padding:64px 0}
+.sec h2{font-size:clamp(28px,4vw,40px);margin:0 0 12px}
+.sec .intro{color:var(--soft);font-size:18px;max-width:62ch;margin:0 0 32px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps div{border-top:3px solid var(--olive);padding-top:16px}
+.steps b{font-family:"Nunito Sans",Avenir,sans-serif;font-size:21px;display:block;margin-bottom:6px}
+.steps p{margin:0;color:var(--soft)}
+.steps em{font-style:normal;font-size:14px;font-weight:700;color:var(--purple)}
+</style>
+<section class="sec" id="how"><div class="w2">
+<h2>How it works</h2>
+<p class="intro">No right answers and no wrong styles. Just a clear picture of what brings out your best.</p>
+<div class="steps">
+<div><em>About 4 minutes</em><b>Make real trade-offs</b><p>In six quick sets, pick the statement most like your best workplace and the one least like it.</p></div>
+<div><em>About 4 minutes</em><b>Rate your habits and sort words</b><p>Say how often you give honest feedback, share information and learn from setbacks. Then pick the words that describe where you thrive and what drains you.</p></div>
+<div><em>Right away</em><b>Get your report</b><p>See your style, your blend, what drains you, where you may feel friction, and what to ask before your next job.</p></div>
+</div></div></section>
+
+<style>
+.road2{background:var(--gl)}
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+.rgrid div{background:var(--card);border-radius:12px;padding:20px}
+.rgrid .L{font-family:"Nunito Sans",Avenir,sans-serif;font-size:44px;font-weight:800;color:var(--purple);line-height:1}
+.rgrid b{display:block;font-size:18px;margin:8px 0 4px}
+.rgrid p{margin:0;color:var(--soft);font-size:15px}
+</style>
+<section class="sec road2"><div class="w2">
+<h2>What ROAD stands for</h2>
+<p class="intro">Every Culture ROADmap report, for a person or a whole organization, is built on the same four parts.</p>
+<div class="rgrid">
+<div><span class="L">R</span><b>Results</b><p>The outcomes a culture produces and the ones you care about most.</p></div>
+<div><span class="L">O</span><b>Observable behaviors</b><p>What people actually do every day, when no one is watching.</p></div>
+<div><span class="L">A</span><b>Accelerators</b><p>What moves a culture, and you, in a good direction.</p></div>
+<div><span class="L">D</span><b>Decelerators</b><p>What gets in the way and slows everyone down.</p></div>
+</div></div></section>
+
+<style>
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:700px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+.sgrid div{border:1px solid var(--line);border-radius:14px;padding:24px}
+.sgrid h3{font-size:26px;margin:0 0 6px}
+.sgrid .t{font-style:italic;color:var(--soft);margin:0 0 10px}
+.sgrid p{margin:0}
+.health{margin-top:28px;padding:20px 24px;border-radius:14px;background:var(--g);color:#fff}
+.health b{color:var(--lime)}
+</style>
+<section class="sec" id="styles"><div class="w2">
+<h2>The four styles</h2>
+<p class="intro">Each style does well in some places and struggles in others. Most people lean toward one or blend two.</p>
+<div class="sgrid">
+<div><h3>Connected</h3><p class="t">You do your best work where people know and look out for each other.</p><p>Relationships, belonging and shared decisions bring out your best.</p></div>
+<div><h3>Pioneering</h3><p class="t">You do your best work where new ideas are welcome and change is normal.</p><p>Room to experiment, learn fast and shape your own work keeps you engaged.</p></div>
+<div><h3>Steady</h3><p class="t">You do your best work where things are clear, well run and dependable.</p><p>Clear roles, good processes and follow-through let you do excellent work.</p></div>
+<div><h3>Driven</h3><p class="t">You do your best work where goals are clear and performance matters.</p><p>Visible goals, high standards and real accountability keep you motivated.</p></div>
+</div>
+<div class="health">Your report also scores three habits that make any culture healthier: <b>Candor</b>, <b>Trust</b> and <b>Learning</b>.</div>
+</div></section>
+
+<style>
+.org{background:var(--g);color:#fff}
+.org .w2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:820px){.org .w2{grid-template-columns:minmax(0,1fr)}}
+.org .intro{color:#d3d9e8}
+.org ul{margin:0;padding:0;list-style:none}
+.org li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.org li b{color:var(--lime)}
+.pform{margin-top:28px;max-width:460px}.pform h3{color:#fff;font-size:22px;margin:0 0 4px}.pform label{color:#d3d9e8;font-weight:600}.pform input,.pform textarea{background:#fff;color:#1F3556;border-color:#fff}.btnreset{border:0;font:inherit;font-weight:700;margin-top:16px;cursor:pointer;min-height:46px}.pmsg{color:var(--lime);min-height:1.4em}
+</style>
+<section class="sec org" id="organizations"><div class="w2">
+<div><h2>For organizations</h2>
+<p class="intro">The Culture ROADmap Organization Assessment shows where your culture is today, where it needs to go to reach your goals, and what is standing in the way. It is built on the facilitated Culture ROADmap process Jordan Johnson, Inc. uses with leadership teams.</p>
+<form id="pilot" class="pform">
+<h3>Ask about the pilot program</h3>
+<label for="p_name">Name</label><input id="p_name" required autocomplete="name">
+<label for="p_email">Work email</label><input id="p_email" type="email" required autocomplete="email">
+<label for="p_org">Organization</label><input id="p_org" required autocomplete="organization">
+<label for="p_size">Number of employees</label><input id="p_size" inputmode="numeric">
+<label for="p_msg">Anything you would like us to know (optional)</label><textarea id="p_msg"></textarea>
+<button class="cta1 btnreset" type="submit">Send</button>
+<p class="pmsg" id="p_out" role="status"></p>
+</form></div>
+<ul>
+<li><b>Today and tomorrow.</b> Your people describe the culture you have and the culture you need.</li>
+<li><b>A draft Culture ROADmap.</b> Results, Observable behaviors, Accelerators and Decelerators, built from your people's own words.</li>
+<li><b>Clear next steps.</b> What to build, what to let go of, and where trust, candor or learning are holding you back.</li>
+<li><b>Anonymous by design.</b> No group smaller than five is ever reported.</li>
+</ul></div></section>
+
+<style>
+.foot2{padding:32px 0;font-size:14px;color:var(--soft)}
+.foot2 a{color:var(--pick)}
+</style>
+<footer class="foot2"><div class="w2">
+<p>Culture ROADmap was developed by Jan Johnson and Travis Lozier, <a href="https://jordanjohnsoninc.com/">Jordan Johnson, Inc.</a> &copy; 2026 Jordan Johnson, Inc.</p>
+<p>Culture ROADmap is for personal and organizational development. It is not designed or validated for hiring or other employment decisions. <a href="privacy.html">Privacy notice</a></p>
+</div></footer>
+</div>
+
+<div id="assess" hidden>
+<style>
+header{background:var(--g);color:#fff;padding:28px 0 26px}
+header h1{font-size:clamp(28px,5vw,40px);margin:0}
+header p{margin:.4em 0 0;color:var(--lime);max-width:60ch}
+.bar{height:6px;background:rgba(255,255,255,.18);border-radius:3px;margin-top:20px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--lime);transition:width .3s}
+.proto{font-size:13px;color:#c3cbe0;margin-top:10px}
+</style>
+<header><div class="wrap">
+<h1>Individual Profile</h1>
+<p>Find the workplace culture where you do your best work.</p>
+<div class="bar"><i id="prog"></i></div>
+<div class="proto" id="proto"></div>
+</div></header>
+
+<style>
+main{padding:28px 0 60px}
+.step-label{font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px}
+.lead{color:var(--soft);margin:0 0 20px;max-width:64ch}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--card);flex-wrap:wrap}
+.row p{margin:0;flex:1 1 260px}
+.pair{display:flex;gap:8px}
+.tog{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.tog.on{background:var(--pick);color:var(--pickink);border-color:var(--pick)}
+.tog.least.on{background:var(--coral);border-color:var(--coral);color:#1F3556}
+.scale{display:flex;gap:6px;flex-wrap:wrap}
+.scale .tog{width:48px;padding:0}
+.anchors{font-size:13px;color:var(--soft);margin:-4px 0 18px}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.chip.on{background:var(--pick);color:var(--pickink);border-color:var(--pick)}
+.chip.drain{background:var(--coral);color:#1F3556;border-color:var(--coral)}
+.chip:disabled{opacity:.35;cursor:default}
+.count{font-weight:600;margin-bottom:12px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}.chk input{width:22px;height:22px;flex:none;margin-top:2px}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+textarea{min-height:96px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:24px;flex-wrap:wrap}
+.btn{min-height:46px;padding:0 22px;border-radius:8px;border:0;background:var(--g);color:#fff;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.link{background:none;border:0;color:var(--pick);text-decoration:underline;padding:0;min-height:44px}
+.err{color:var(--coral);font-size:14px;min-height:1.4em;margin-top:8px}
+</style>
+<main><div class="wrap" id="app"></div></main>
+</div>
+
+<style>
+.ir{--paper:light-dark(#ffffff,#162033)}
+.ir h2{font-size:clamp(24px,3.6vw,30px);font-weight:800;margin:0 0 10px}
+.ir h3{font-size:18px;font-weight:800;margin:0 0 4px}
+.ir p{margin:0 0 10px}
+.ir .isec{margin-top:34px}
+.ir .muted{color:var(--soft);font-size:14px}
+.strip{height:6px;background:linear-gradient(90deg,#ED842D 0%,#C2477E 22%,#7D4A9E 42%,#3E5BA9 62%,#4E8F8A 80%,#A9C23F 100%)}
+.icov{background:#1F3556;color:#fff;border-radius:16px;overflow:hidden}
+.icov .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;padding:28px;align-items:center}
+@media(max-width:680px){.icov .in{grid-template-columns:minmax(0,1fr)}}
+.icov .brand{font-weight:800;color:#d6db9c;font-size:16px}
+.icov .brand small{display:block;color:#c3cbe0;font-weight:600;font-size:13px}
+.icov .who{margin-top:26px;color:#d3d9e8;font-weight:700}
+.icov .style{font-size:clamp(38px,7vw,54px);font-weight:800;line-height:1.02;margin:4px 0 10px;color:#fff}
+.icov .bar2{height:5px;width:120px;border-radius:3px;margin-bottom:14px}
+.icov .sum{color:#e6ebf3;font-size:17px;margin:0}
+.icov .mapcard{background:#fff;color:#1F3556;border-radius:14px;padding:14px}
+.icov .pby{display:flex;align-items:center;gap:10px;padding:0 28px 22px;color:#c3cbe0;font-size:13px;font-weight:600}
+.icov .pby img{height:40px;display:block}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(max-width:680px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kp div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;border-top:4px solid #A5AE55;background:var(--paper)}
+.kp div:nth-child(2){border-top-color:#1F3556}.kp div:nth-child(3){border-top-color:#6B5BA6}.kp div:nth-child(4){border-top-color:#ED842D}
+.kp small{display:block;font-size:12px;font-weight:800;color:var(--soft)}
+.kp strong{display:block;font-size:21px;font-weight:800;line-height:1.15;margin:4px 0 2px}
+.kp span{font-size:13px;color:var(--soft)}
+.sb .r{display:grid;grid-template-columns:8em minmax(0,1fr) 2.6em;gap:12px;align-items:center;margin:12px 0;font-size:15px}
+.sb .r b{font-weight:800;display:flex;align-items:center;gap:8px}.sb .r b i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.sb u{display:block;height:13px;border-radius:7px;background:var(--line);overflow:hidden;text-decoration:none}
+.sb u i{display:block;height:100%;border-radius:7px}
+.sb .r span{text-align:right;color:var(--soft)}
+.tagline{font-style:italic;color:var(--soft);margin:0 0 8px}
+.rg4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+@media(max-width:760px){.rg4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.rg4{grid-template-columns:minmax(0,1fr)}}
+.rg4 div{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--paper)}
+.rg4 b{display:block;font-size:30px;line-height:1;color:var(--purple);font-weight:800}
+.rg4 strong{display:block;font-size:15px;margin:4px 0 6px}
+.rg4 p{font-size:14px;margin:0}
+.callout{background:light-dark(#FDF1E6,#2b2219);border-left:4px solid #ED842D;border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0}
+.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:640px){.cards2{grid-template-columns:minmax(0,1fr)}}
+.c2{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--paper)}
+.c2.o{border-top:4px solid #ED842D}.c2.g{border-top:4px solid #A5AE55}.c2.p{border-top:4px solid #6B5BA6}.c2.n{border-top:4px solid #1F3556}
+.c2 .k{font-size:12px;font-weight:800;color:var(--purple)}
+.hg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.hg{grid-template-columns:minmax(0,1fr)}}
+.hc{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--paper)}
+.hc .n{font-size:34px;font-weight:800;line-height:1}.hc .n small{font-size:14px;color:var(--soft)}
+.trk{position:relative;height:9px;border-radius:5px;background:linear-gradient(90deg,#ED842D,#E9D9A0 50%,#A5AE55);margin:10px 0 3px}
+.trk i{position:absolute;top:-4px;width:4px;height:17px;border-radius:2px;background:var(--ink);transform:translateX(-50%)}
+.tlb{display:flex;justify-content:space-between;font-size:11px;color:var(--soft);margin-bottom:8px}
+.pl{display:inline-block;font-size:12px;font-weight:800;padding:2px 10px;border-radius:10px;margin-bottom:8px}
+.pl.s0{background:#EEF3D6;color:#4d5520}.pl.s1{background:#EEF1F6;color:#1F3556}.pl.s2{background:#ED842D;color:#1F3556}
+ul.q{padding-left:1.2em;margin:6px 0 0}ul.q li{margin-bottom:6px}
+.icta{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:20px;align-items:center;background:#1F3556;color:#fff;border-radius:16px;padding:24px;margin-top:34px}
+@media(max-width:560px){.icta{grid-template-columns:minmax(0,1fr)}.icta img{max-width:140px}}
+.icta h3{color:#fff;font-size:21px}.icta p{color:#d3d9e8}.icta img{width:100%;display:block}
+.icta a{display:inline-block;background:#C9CF7E;color:#1F3556;font-weight:800;padding:11px 18px;border-radius:8px;text-decoration:none;margin-top:4px}
+.ifoot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:30px;padding-top:16px;font-size:13px;color:var(--soft)}
+.ifoot .pw{display:flex;align-items:center;gap:8px;font-weight:600}.ifoot img{height:30px;display:block}
+.ifoot p{margin:0;max-width:62ch}
+.copied{font-size:14px;color:var(--soft);margin-left:8px}
+@page{size:letter;margin:0}
+@media print{
+  .top,#landing,#assess>header,.nav.acts,.proto{display:none!important}
+  main{padding:0}main>.wrap{max-width:none;padding:0}
+  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ir{color-scheme:light;font-size:10.5pt}
+  .ir .pg{padding:.5in .55in .4in;break-after:page}.ir .pg:last-child{break-after:auto}
+  .ir .isec{margin-top:20px}
+  .icov,.kp div,.rg4 div,.c2,.hc,.callout,.icta{break-inside:avoid}
+  .icov .in{grid-template-columns:1.15fr 1fr}.kp{grid-template-columns:repeat(4,1fr)}.rg4{grid-template-columns:repeat(4,1fr)}.cards2{grid-template-columns:1fr 1fr}.hg{grid-template-columns:repeat(3,1fr)}.icta{grid-template-columns:1fr 150px}
+}
+</style>
+
+
+<script>
+{
+const S=['Connected','Pioneering','Steady','Driven'];
+const A=[
+['People look out for one another.','People are encouraged to try new ideas.','Work follows clear, proven processes.','Everyone knows the goals and how they are measured.'],
+['Decisions are made together.','Plans change quickly when a better option appears.','Roles and responsibilities are clearly defined.','People are held accountable for results.'],
+['Success is celebrated as a team.','Smart risks are rewarded, even when they fail.','Quality comes from doing things the right way every time.','Strong performance is recognized and rewarded.'],
+['People feel like they belong.','People have room to shape their own work.','Things are well organized and predictable.','The pace is fast and standards are high.'],
+['Leaders care about people as whole persons.','Leaders challenge people to imagine what’s next.','Leaders make careful decisions based on data.','Leaders set ambitious targets and expect them to be met.'],
+['Relationships matter more than quick wins.','Being first matters more than being perfect.','Getting it right matters more than getting it fast.','Results for the people we serve matter most.']];
+const H=['Candor','Trust','Learning'];
+const B=[[0,'I say what I really think, even to people above me.'],[0,'I give honest feedback early, before small issues grow.'],[0,'I raise disagreements in the meeting, not after it.'],[1,'I admit my mistakes and ask for help when I need it.'],[1,'I share information freely with other teams.'],[1,'I assume good intentions before drawing conclusions.'],[2,'I report my errors so others can learn from them.'],[2,'I look for ways to improve how we work.'],[2,'After a setback, I look for the lesson and move on.']];
+const ANCH=['Rarely','Sometimes','About half the time','Often','Almost always'];
+const W={
+Connected:[['Caring','Close-knit','Collaborative','Diverse','Family','Joyful','Nurturing','Team'],['Cliquish','Cult','Insular']],
+Pioneering:[['Adaptive','Agile','Creative','Curious','Entrepreneurial','Experimental','Innovative','Visionary'],['Chaotic','Erratic','Reactive']],
+Steady:[['Analytical','Consistent','Disciplined','Efficient','Practical','Predictable','Reliable','Structured'],['Bureaucratic','Perfectionist','Rigid']],
+Driven:[['Accountable','Ambitious','Competitive','Customer-focused','Goal-driven','Proactive','Productive','Results'],['Cutthroat','Heroics','Stressful']],
+Candor:[['Candid','Open','Transparent'],['Conflict-avoidant','Defensive','Groupthink']],
+Trust:[['Empowered','Respectful','Trusting'],['Cynical','Silos','Territorial']],
+Learning:[['Improving','Reflective','Resilient'],['Blaming','Complacent','Resistant']]};
+const WORDS=[];for(const d in W){W[d][0].forEach(w=>WORDS.push({w,d,h:1}));W[d][1].forEach(w=>WORDS.push({w,d,h:0}))}
+
+const L={
+free:{
+Connected:'You do your best work where people know and look out for each other. For you, belonging is what makes great work possible. When the relationships around you are strong, you bring your full effort and you help others do the same.',
+Pioneering:'You do your best work where new ideas are welcome and change is normal. You are energized by trying things, learning fast, and having room to shape your own work. Too much routine wears you down faster than hard work ever will.',
+Steady:'You do your best work where things are clear, well run and dependable. You take pride in doing things right, and you trust a good process more than a good speech. When roles and expectations are clear, you do excellent work.',
+Driven:'You do your best work where goals are clear and performance matters. You like knowing what winning looks like and seeing progress toward it. You are at your best when everyone, including you, is held to a high standard.'},
+style:{
+Connected:{tag:'You do your best work where people know and look out for each other.',p:'Connected cultures run on relationships. People help without being asked, celebrate together, and feel like they belong to something. Decisions are made with people, not handed to them.',r:'Strong retention, high engagement, people who recruit their friends.',o:'Leaders who check in on the whole person, teams that share credit, room for everyone’s voice.',a:'Recognition, time to build relationships, inclusive decisions.',d:'Cold, transactional leadership; constant turnover; being treated as a number.',over:'The group turns inward. Being close starts to matter more than being honest, outsiders feel shut out, and hard conversations get postponed.'},
+Pioneering:{tag:'You do your best work where new ideas are welcome and change is normal.',p:'Pioneering cultures move toward what’s next. People experiment, try things before they’re perfect, and see setbacks as part of the work. Rules bend when there is a better way.',r:'New services, faster response to change, being first.',o:'Leaders who say “try it,” freedom to shape your own work, quick decisions.',a:'Permission to take smart risks, visible support for ideas, flexible structures.',d:'Layers of approval, “we’ve always done it this way,” punishment for failed experiments.',over:'Energy turns into chaos. Priorities change weekly, nothing gets finished, and people burn out chasing the next idea.'},
+Steady:{tag:'You do your best work where things are clear, well run and dependable.',p:'Steady cultures value doing things right. Processes are defined, roles are clear, and people can count on each other and on the system. Quality comes from discipline, not heroics.',r:'Consistent quality, few errors, reliable delivery, clean audits.',o:'Clear expectations, decisions based on data, people who follow through.',a:'Documented processes, good tools, time to plan, steady leadership.',d:'Constant reorganizing, unclear roles, decisions that skip the process.',over:'Structure turns into bureaucracy. Approvals pile up, rules matter more than the people they serve, and change becomes painfully slow.'},
+Driven:{tag:'You do your best work where goals are clear and performance matters.',p:'Driven cultures focus outward on results and the people they serve. Goals are specific, progress is measured, and people own their outcomes. Winning, for a customer or a community, is the point.',r:'Goals met, top-decile performance, satisfied customers or communities, growth.',o:'Clear targets, accountability that applies to everyone, recognition tied to performance.',a:'Visible scorecards, high standards, leaders who remove barriers.',d:'Tolerance for poor performance, vague goals, effort rewarded over results.',over:'Pressure turns corrosive. People compete with each other instead of the problem, a few heroes carry the load, and stress drives people out.'}},
+blend:{
+'Connected+Pioneering':'You want a close team that also likes to try new things. You thrive in small, mission-driven groups where people trust each other enough to experiment. Watch for a tendency to resist structure even when it would help the team finish what it starts.',
+'Connected+Steady':'You want warmth and dependability in equal measure. You do well in organizations where people stay for years and take care of each other and the work. Watch for a pull toward keeping the peace, which can delay needed change and hard conversations.',
+'Connected+Driven':'You care about people and results, and you are happiest when the two go together. Shared goals and team wins bring out your best. Expect some tension when loyalty to a colleague and performance standards pull in different directions.',
+'Pioneering+Steady':'You like new ideas that are carried out with discipline. Improvement teams, research and design work, and process redesign suit you. You may get frustrated in places that are only creative or only careful.',
+'Pioneering+Driven':'You bring ambition and speed. Growing organizations and turnarounds energize you. Watch that your pace does not outrun the people and processes that have to keep up.',
+'Steady+Driven':'You want clear processes and clear goals. Organizations that pursue operational excellence, such as those using the Baldrige framework, tend to fit you well. Watch that efficiency does not crowd out relationships or room to try new things.'},
+second:{
+Connected:'Your secondary style is Connected. Relationships matter to you more than your primary style alone suggests. You will do your best work where people take the time to know each other.',
+Pioneering:'Your secondary style is Pioneering. You need some room for new ideas, even in a structured setting. A role with a piece of improvement or project work will keep you engaged.',
+Steady:'Your secondary style is Steady. Behind your primary style is a real need for clarity and follow-through. Clear roles and well-run meetings make a bigger difference for you than you might expect.',
+Driven:'Your secondary style is Driven. You want to see that your work adds up to something measurable. Clear goals and honest feedback on progress keep you motivated.'},
+drain:{
+Connected:['Closed circles drain you.','You notice quickly when a group cares more about who belongs than about doing good work. Inside-group loyalty that shuts out new people or honest feedback wears on you. Look for teams that welcome newcomers and can disagree without falling apart.'],
+Pioneering:['Constant churn drains you.','Shifting priorities, last-minute fire drills and plans that change every week take a real toll on you. You need some stability to do good work. Ask how a team sets priorities and how often they change.'],
+Steady:['Red tape drains you.','Approvals that go nowhere, rules followed for their own sake, and work that is never quite good enough wear you down. Look for places where processes exist to help people, and where people are allowed to improve them.'],
+Driven:['Pressure without purpose drains you.','You can handle high standards. What wears on you is pressure that pits people against each other or depends on a few heroes working nights. Ask how a team handles a missed goal; the answer tells you a lot.']},
+friction:{
+Connected:'Cultures built mostly on close relationships may feel slow or personal to you. You may see time spent on connection as time away from the work. It helps to remember that in those places, trust is how work gets done; investing a little in relationships will make you more effective there.',
+Pioneering:'Cultures that are always changing may feel unsettling to you. Frequent experiments and shifting plans can look like a lack of discipline. In those places, ask what problem each change is solving. You will often find more method behind it than it first appears.',
+Steady:'Highly structured cultures may feel confining to you. Defined processes and approval steps can look like red tape. In those places, learning why a process exists will help you work within it, and earn you the credibility to improve it.',
+Driven:'Cultures built around targets and scorecards may feel cold or pressured to you. In those places, connecting measures to the people they serve can make the numbers feel meaningful instead of mechanical.'},
+health:{
+Candor:['You say what you think and give honest feedback early. Teams with people like you catch problems while they are still small. Keep doing it, and invite the same from others.','You are honest some of the time, but you may hold back when the stakes feel high or the person is senior. Pick one conversation you have been putting off and have it this week.','You tend to keep concerns to yourself. That avoids friction in the moment, but problems grow when no one names them. Start small: share one piece of honest, specific feedback, and ask for some in return.'],
+Trust:['You admit mistakes, share what you know, and assume good intent. That makes it safe for others to do the same.','You build trust in some relationships more than others. Notice where you hold back information or assume the worst, and try giving the benefit of the doubt first.','You may be protecting yourself in ways that keep others at a distance. Trust usually grows when someone goes first. Try asking for help on something small, or owning a mistake out loud.'],
+Learning:['You treat errors as information and keep looking for better ways to work. You help create a culture that improves instead of blames.','You learn from setbacks, but not always in the open. Sharing what went wrong and what you learned helps your whole team improve.','Setbacks may feel risky to talk about where you work. Even so, the people who grow fastest are the ones who look at mistakes directly. After your next setback, write down one thing you will do differently.']},
+ask:{
+Connected:['How do people on this team support each other when someone is struggling?','How are decisions made, and who gets a say?','What do people do together outside of day-to-day work?'],
+Pioneering:['Tell me about a new idea someone here tried recently. What happened?','How much freedom will I have to shape this role?','What happens when an experiment fails?'],
+Steady:['How are roles and responsibilities defined on this team?','What does a typical week look like?','How are processes documented and improved?'],
+Driven:['What are the top goals for this role in the first year, and how are they measured?','How is performance recognized?','How does the team handle a missed target?']},
+mgr:{
+Connected:['Time to build relationships, a voice in decisions that affect you, and recognition shared with your team.','“I do my best work when I feel connected to the team. Could we build in more time to work together on this project?”'],
+Pioneering:['Room to try new approaches, involvement in improvement work, and quick decisions on small ideas.','“I have an idea for improving this process. Could I test it on a small scale and report back?”'],
+Steady:['Clear expectations, notice before priorities change, and time to plan.','“It would help me to agree on what success looks like for this project before we start.”'],
+Driven:['Clear goals, regular feedback on progress, and recognition tied to results.','“Could we set two or three measurable goals for this quarter and check in on them monthly?”']}};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+let st, ans;
+const reset=()=>{st=0;ans={name:'',email:'',A:A.map(()=>({m:null,l:null})),order:A.map(()=>shuffle([0,1,2,3])),B:B.map(()=>null),best:[],drain:[],words:shuffle(WORDS.map(x=>x.w)),d1:'',d2:'',consent:false,optin:false,saved:false}};
+reset();
+const STEPS=['intro','A0','A1','A2','A3','A4','A5','B','C1','C2','D','R'];
+const app=document.getElementById('app'), prog=document.getElementById('prog');
+const wordOf=w=>WORDS.find(x=>x.w===w);
+
+function score(){
+  const sc={};
+  S.forEach((s,i)=>{
+    let a=0;ans.A.forEach(b=>{if(b.m===i)a++;if(b.l===i)a--});
+    let c=0;ans.best.forEach(w=>{const x=wordOf(w);if(x.d===s&&x.h)c++});ans.drain.forEach(w=>{const x=wordOf(w);if(x.d===s&&x.h)c--});
+    const an=(a+6)/12*100, cn=Math.max(0,Math.min(100,(c+5)/13*100));
+    sc[s]=Math.round((an+cn)/2);
+  });
+  const rank=S.slice().sort((x,y)=>sc[y]-sc[x]);
+  const hl={};H.forEach((h,i)=>{const v=B.map((b,j)=>b[0]===i?ans.B[j]:null).filter(v=>v!=null);hl[h]=v.reduce((p,q)=>p+q,0)/v.length});
+  const drains=S.filter(s=>ans.drain.some(w=>{const x=wordOf(w);return x.d===s&&!x.h}));
+  return {sc,rank,hl,drains};
+}
+const band=v=>v>=4?0:v>=3?1:2;
+const BANDS=['Strong','Mixed','Needs attention'];
+
+function render(){
+  const k=STEPS[st];prog.style.width=(st/(STEPS.length-1)*100)+'%';
+  let h='';
+  if(k==='intro'){
+    h=`<h2 style="font-size:clamp(26px,4vw,34px)">What kind of culture brings out your best?</h2>
+    <p class="lead">This takes about 10 minutes. There are no right answers, and no culture style is better than another. You will get a report on where you do your best work, what drains you, and how you shape the culture around you.</p>
+    <label for="nm">First name</label><input id="nm" value="${esc(ans.name)}" autocomplete="given-name">
+    <label for="em">Email</label><input id="em" type="email" value="${esc(ans.email)}" autocomplete="email">
+    <p class="lead" style="font-size:14px;margin-top:8px">We use your email to send you your results and, only if you say yes below, occasional updates.</p>
+    <label class="chk"><input type="checkbox" id="cs" ${ans.consent?'checked':''}> I have read the <a href="privacy.html" target="_blank">privacy notice</a> and agree to my answers being stored and used, without my name, to improve Culture ROADmap.</label>
+    <label class="chk"><input type="checkbox" id="op" ${ans.optin?'checked':''}> Send me occasional updates from Jordan Johnson, Inc. (optional)</label>
+    <div class="err" id="err"></div>
+    <div class="nav"><button class="link" id="sample">See a sample report</button><button class="btn" id="next">Start</button></div>`;
+  } else if(k[0]==='A'){
+    const i=+k[1], b=ans.A[i];
+    h=`<div class="step-label">Part 1 of 4 · Set ${i+1} of 6</div>
+    <h2>Which is most like the place where you do your best work? Which is least like it?</h2>
+    <p class="lead">Pick one of each. If they all sound good, go with the one that matters most to you.</p>
+    ${ans.order[i].map(s=>`<div class="row"><p>${A[i][s]}</p><div class="pair">
+      <button class="tog ${b.m===s?'on':''}" data-m="${s}" aria-pressed="${b.m===s}">Most like</button>
+      <button class="tog least ${b.l===s?'on':''}" data-l="${s}" aria-pressed="${b.l===s}">Least like</button></div></div>`).join('')}
+    <div class="err" id="err"></div>${nav()}`;
+  } else if(k==='B'){
+    h=`<div class="step-label">Part 2 of 4</div><h2>How often do you do these things at work?</h2>
+    <p class="lead">1 means rarely and 5 means almost always.</p>
+    ${B.map((b,j)=>`<div class="row"><p>${b[1]}</p><div class="scale" role="group" aria-label="${esc(b[1])}">${[1,2,3,4,5].map(v=>`<button class="tog ${ans.B[j]===v?'on':''}" data-b="${j}" data-v="${v}" aria-pressed="${ans.B[j]===v}" title="${ANCH[v-1]}">${v}</button>`).join('')}</div></div>`).join('')}
+    <div class="anchors">1 Rarely · 2 Sometimes · 3 About half the time · 4 Often · 5 Almost always</div>
+    <div class="err" id="err"></div>${nav()}`;
+  } else if(k==='C1'||k==='C2'){
+    const best=k==='C1', list=best?ans.best:ans.drain, max=best?10:5;
+    h=`<div class="step-label">Part 3 of 4 · ${best?'Step 1 of 2':'Step 2 of 2'}</div>
+    <h2>${best?'Pick 10 words that describe the workplace where you do your best work.':'Now pick 5 words that describe a workplace that would drain you.'}</h2>
+    <div class="count" id="cnt">${list.length} of ${max} picked</div>
+    <div class="words">${ans.words.map(w=>{const inB=ans.best.includes(w),inD=ans.drain.includes(w);const dis=!best&&inB;const on=best?inB:inD;return `<button class="chip ${on?(best?'on':'drain'):''}" data-w="${esc(w)}" ${dis?'disabled':''} aria-pressed="${on}">${esc(w)}</button>`}).join('')}</div>
+    <div class="err" id="err"></div>${nav()}`;
+  } else if(k==='D'){
+    h=`<div class="step-label">Part 4 of 4 · Optional</div><h2>Two last questions</h2>
+    <p class="lead">These help us improve Culture ROADmap. You can skip them.</p>
+    <label for="d1">Think of a time you did your best work. What about that workplace made it possible?</label><textarea id="d1">${esc(ans.d1)}</textarea>
+    <label for="d2">What is one thing a workplace can do that drains your energy?</label><textarea id="d2">${esc(ans.d2)}</textarea>
+    <div class="nav"><button class="btn ghost" id="back">Back</button><button class="btn" id="next">See my report</button></div>`;
+  } else h=report();
+  app.innerHTML=h;window.scrollTo(0,0);bind();
+}
+const nav=()=>`<div class="nav"><button class="btn ghost" id="back">Back</button><button class="btn" id="next">Next</button></div>`;
+
+function valid(){
+  const k=STEPS[st];
+  if(k==='intro'){if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ans.email.trim()))return 'Please enter a valid email address.';if(!ans.consent)return 'Please agree to the privacy notice to continue.';}
+  if(k[0]==='A'){const b=ans.A[+k[1]];if(b.m==null||b.l==null)return 'Pick one statement as most like and one as least like.';}
+  if(k==='B'&&ans.B.includes(null))return 'Please rate every statement.';
+  if(k==='C1'&&ans.best.length!==10)return 'Pick exactly 10 words.';
+  if(k==='C2'&&ans.drain.length!==5)return 'Pick exactly 5 words.';
+  return '';
+}
+
+function bind(){
+  const $=id=>document.getElementById(id);
+  const k=STEPS[st];
+  if($('nm')){$('nm').oninput=e=>ans.name=e.target.value;$('em').oninput=e=>ans.email=e.target.value;$('cs').onchange=e=>ans.consent=e.target.checked;$('op').onchange=e=>ans.optin=e.target.checked}
+  if($('d1')){$('d1').oninput=e=>ans.d1=e.target.value;$('d2').oninput=e=>ans.d2=e.target.value}
+  if($('next'))$('next').onclick=()=>{const e=valid();if(e){$('err').textContent=e;return}st++;if(STEPS[st]==='R')save();render()};
+  if($('back'))$('back').onclick=()=>{st--;render()};
+  if($('sample'))$('sample').onclick=sample;
+  app.querySelectorAll('[data-m],[data-l]').forEach(b=>b.onclick=()=>{
+    const i=+k[1], o=ans.A[i];
+    if(b.dataset.m!=null){const s=+b.dataset.m;o.m=s;if(o.l===s)o.l=null}else{const s=+b.dataset.l;o.l=s;if(o.m===s)o.m=null}
+    render();
+  });
+  app.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{ans.B[+b.dataset.b]=+b.dataset.v;render()});
+  app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{
+    const best=k==='C1', list=best?ans.best:ans.drain, max=best?10:5, w=b.dataset.w, i=list.indexOf(w);
+    if(i>=0)list.splice(i,1);else if(list.length<max)list.push(w);else{$('err').textContent=`You have already picked ${max}. Unpick one to choose another.`;return}
+    const y=window.scrollY;render();window.scrollTo(0,y);
+  });
+  if($('copy'))$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('rep').innerText);$('cmsg').textContent='Copied.'}catch(e){$('cmsg').textContent='Copy is not available here.'}};
+  if($('again'))$('again').onclick=()=>{reset();render()};
+  if($('pdf'))$('pdf').onclick=()=>{try{window.print()}catch(e){}};
+}
+
+function sample(){
+  reset();
+  ans.A=A.map((_,i)=>({m:i===3?0:2,l:i%2?1:3}));
+  ans.B=[4,3,2,4,5,4,3,4,4];
+  ans.best=['Reliable','Structured','Consistent','Caring','Team','Disciplined','Transparent','Trusting','Improving','Efficient'];
+  ans.drain=['Chaotic','Bureaucratic','Cutthroat','Erratic','Experimental'];
+  st=STEPS.length-1;render();
+}
+
+function report(){
+  const {sc,rank,hl,drains}=score(), p=rank[0], s2=rank[1], low=rank[3], gap=sc[p]-sc[s2];
+  const name=ans.name.trim(), nm=esc(name);
+  const st1=L.style[p];
+  const key=S.indexOf(p)<S.indexOf(s2)?p+'+'+s2:s2+'+'+p;
+  const isBlend=gap<=5, title=isBlend?`${p} and ${s2}`:p;
+  const COL={Connected:'#6B5BA6',Pioneering:'#ED842D',Steady:'#2E7D86',Driven:'#A5AE55'};
+  document.title='Culture ROADmap Individual Profile'+(name?', '+name:'');
+  const x=((sc.Pioneering+sc.Driven)-(sc.Connected+sc.Steady))/200, y=((sc.Connected+sc.Pioneering)-(sc.Steady+sc.Driven))/200;
+  const px=Math.max(22,Math.min(278,150+x*260)), py=Math.max(22,Math.min(278,150-y*260));
+  const best=H.slice().sort((a,b)=>hl[b]-hl[a])[0];
+  let second;
+  if(isBlend) second=`<div class="c2 p"><div class="k">Your blend</div><h3>${p} and ${s2}</h3><p>${L.blend[key]}</p></div>`;
+  else if(gap<=15) second=`<div class="c2 p"><div class="k">Your secondary style</div><h3>${s2}</h3><p>${L.second[s2]}</p></div>`;
+  else second=`<div class="c2 p"><div class="k">Your secondary style</div><h3>A clear ${p} style</h3><p>Your ${p} style is strong and clear. The other styles play a smaller role in where you do your best work.</p></div>`;
+  const q=(cx,cy,s)=>`<rect x="${cx}" y="${cy}" width="138" height="138" rx="8" fill="${COL[s]}" fill-opacity=".22" stroke="${COL[s]}" stroke-opacity=".6"/>`;
+  return `<div class="ir" id="rep">
+  <div class="pg">
+  <div class="icov"><div class="in"><div>
+    <div class="brand">Culture ROADmap Individual Profile<small>Powered by Jordan Johnson, Inc.</small></div>
+    <div class="who">${nm?nm+', your':'Your'} culture style is</div>
+    <div class="style">${title}</div>
+    <div class="bar2" style="background:${COL[p]}"></div>
+    <p class="sum">${L.free[p]}</p>
+  </div><div class="mapcard">
+    <svg viewBox="0 0 300 300" role="img" aria-label="Culture map showing your position" style="width:100%;max-width:300px;display:block;margin:0 auto">
+      ${q(10,10,'Connected')}${q(152,10,'Pioneering')}${q(10,152,'Steady')}${q(152,152,'Driven')}
+      <g font-weight="800" font-size="15" fill="#1F3556" text-anchor="middle"><text x="79" y="34">Connected</text><text x="221" y="34">Pioneering</text><text x="79" y="280">Steady</text><text x="221" y="280">Driven</text></g>
+      <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="11" fill="#1F3556" stroke="#fff" stroke-width="3"/>
+      <text x="${px.toFixed(1)}" y="${(py+28).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="#1F3556">You</text>
+    </svg></div></div>
+    <div class="pby">Powered by <img src="assets/jji-logo-white.png" alt="Jordan Johnson, Inc."></div>
+    <div class="strip"></div></div>
+
+  <div class="kp">
+    <div><small>Your style</small><strong>${title}</strong><span>Where you do your best work</span></div>
+    <div><small>${isBlend?'Blend':'Secondary style'}</small><strong>${isBlend?'Two styles':(gap<=15?s2:'Strong '+p)}</strong><span>${isBlend?'Your top two are nearly tied':(gap<=15?'Also shapes where you thrive':'One clear style')}</span></div>
+    <div><small>Strongest habit</small><strong>${best}</strong><span>${hl[best].toFixed(1)} out of 5</span></div>
+    <div><small>Possible friction</small><strong>${low}</strong><span>Cultures that lean ${low}</span></div>
+  </div>
+
+  <div class="isec"><h2>Your style scores</h2>
+  <div class="sb">${rank.map(s=>`<div class="r"><b><i style="background:${COL[s]}"></i>${s}</b><u><i style="width:${sc[s]}%;background:${COL[s]}"></i></u><span>${sc[s]}</span></div>`).join('')}</div></div>
+  </div>
+
+  <div class="pg">
+  <div class="isec"><h2>Your style: ${p}</h2>
+  <p class="tagline">${st1.tag}</p><p>${st1.p}</p>
+  <div class="rg4">
+    <div><b>R</b><strong>Results you value</strong><p>${st1.r}</p></div>
+    <div><b>O</b><strong>Observable behaviors you thrive around</strong><p>${st1.o}</p></div>
+    <div><b>A</b><strong>Accelerators that help you do your best</strong><p>${st1.a}</p></div>
+    <div><b>D</b><strong>Decelerators that hold you back</strong><p>${st1.d}</p></div>
+  </div>
+  <div class="callout"><b>When it’s overdone:</b> ${st1.over}</div></div>
+
+  <div class="isec cards2">${second}
+    <div class="c2 o"><div class="k">Where you may feel friction</div><h3>Cultures that lean ${low}</h3><p>${L.friction[low]}</p></div></div>
+
+  </div>
+
+  <div class="pg">
+  <div class="isec" style="margin-top:0"><h2>What drains you</h2>
+  ${drains.length?`<div class="cards2">${drains.map(s=>`<div class="c2 o"><h3>${L.drain[s][0]}</h3><p>${L.drain[s][1]}</p></div>`).join('')}</div>`:'<p>You did not pick any of the warning-sign words as draining.</p>'}
+  <p class="muted" style="margin-top:10px">The words you picked as draining: ${ans.drain.map(esc).join(', ')}.</p></div>
+  <div class="isec"><h2>How you shape culture</h2>
+  <p>Culture is the sum of what people do every day, including you. These scores come from how often you said you do things that build healthy cultures in any style.</p>
+  <div class="hg">${H.map(h=>{const v=hl[h],b=band(v);return `<div class="hc"><h3>${h}</h3><div class="n">${v.toFixed(1)} <small>of 5</small></div><div class="trk"><i style="left:${((v-1)/4*100).toFixed(1)}%"></i></div><div class="tlb"><span>1</span><span>3</span><span>5</span></div><span class="pl s${b}">${BANDS[b]}</span><p style="font-size:14px">${L.health[h][b]}</p></div>`}).join('')}</div></div>
+
+  </div>
+
+  <div class="pg">
+  <div class="isec cards2" style="margin-top:0">
+    <div class="c2 n"><div class="k">Before your next job</div><h3>Questions to ask an employer</h3><ul class="q">${L.ask[p].map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div class="c2 g"><div class="k">At work now</div><h3>Talking with your manager</h3><p><b>What to ask for:</b> ${L.mgr[p][0]}</p><p><b>A way to start:</b> ${L.mgr[p][1]}</p></div></div>
+
+  <div class="icta"><div><h3>How does your organization compare?</h3><p>No culture style is better than another. A Culture ROADmap Organization Assessment shows where your organization’s culture is today, where it needs to go, and what is in the way.</p><a href="index.html#organizations">Learn about the Organization Assessment</a></div><img src="assets/five-es.png" alt="Five E's to Extraordinary"></div>
+
+  <div class="ifoot"><p>Culture ROADmap was developed by Jan Johnson and Travis Lozier, Jordan Johnson, Inc. © 2026 Jordan Johnson, Inc. This report is for personal and professional development. It is not designed or validated for hiring or other employment decisions.</p><span class="pw">Powered by <img src="assets/jji-logo.png" alt="Jordan Johnson, Inc."></span></div>
+  </div>
+  </div>
+  <div class="nav acts"><span><button class="btn" id="pdf">Save as PDF</button> <button class="btn ghost" id="copy">Copy report text</button><span class="copied" id="cmsg"></span></span><button class="btn ghost" id="again">Start over</button></div>`;
+}
+
+const CFG=window.CR_CONFIG||{};
+const live=!!(CFG.supabaseUrl&&CFG.supabaseKey);
+document.getElementById('proto').textContent=live?'Your answers are kept confidential. Your name is never shown in research results.':'Prototype: answers stay in this browser and are not saved or sent anywhere.';
+async function insert(table,row){
+  if(!live)return false;
+  const r=await fetch(CFG.supabaseUrl+'/rest/v1/'+table,{method:'POST',headers:{apikey:CFG.supabaseKey,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});
+  return r.ok;
+}
+function save(){
+  if(ans.saved||!live)return;ans.saved=true;
+  const {sc,rank}=score();const blend=(sc[rank[0]]-sc[rank[1]])<=5?rank[0]+'+'+rank[1]:null;
+  insert('individual_responses',{instrument_version:'v1',first_name:ans.name.trim()||null,email:ans.email.trim().toLowerCase(),consent:ans.consent,marketing_opt_in:ans.optin,
+    answers:{A:ans.A.map(b=>({most:S[b.m],least:S[b.l]})),B:ans.B,best:ans.best,drain:ans.drain},scores:sc,primary_style:rank[0],blend,
+    open_best:ans.d1.trim()||null,open_drain:ans.d2.trim()||null,source:location.hostname}).catch(()=>{});
+}
+const pf=document.getElementById('pilot');
+pf.addEventListener('submit',async e=>{
+  e.preventDefault();const out=document.getElementById('p_out');const v=id=>document.getElementById(id).value.trim();
+  if(!live){out.textContent='This form is not connected yet in the prototype.';return}
+  out.textContent='Sending...';
+  try{const ok=await insert('pilot_interest',{name:v('p_name'),email:v('p_email').toLowerCase(),organization:v('p_org'),employees:v('p_size')||null,message:v('p_msg')||null});
+    out.textContent=ok?'Thank you. We will be in touch soon.':'Something went wrong. Please try again.';if(ok)pf.reset();}
+  catch(err){out.textContent='Something went wrong. Please try again.'}
+});
+const landing=document.getElementById('landing'), assess=document.getElementById('assess');
+function route(){
+  const h=location.hash.slice(1);
+  const inApp=h==='assessment'||h==='sample';
+  landing.hidden=inApp;assess.hidden=!inApp;
+  if(h==='sample'){sample();return}
+  if(inApp){render();return}
+  const el=h&&document.getElementById(h);
+  if(el)el.scrollIntoView();else window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
