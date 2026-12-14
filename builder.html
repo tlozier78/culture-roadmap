@@ -18,7 +18,8 @@ button,input,select,textarea{font:inherit;font-size:16px}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .wrap{max-width:980px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media print{.controls,.topbar{display:none!important}body{background:#fff;color:#1F3556}.rep section{break-inside:avoid}}
+@page{size:letter;margin:0}
+@media print{.controls,.topbar{display:none!important}body{background:#fff;color:#1F3556;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{max-width:none;padding:0.55in 0.6in}.rep{padding:0}.rep section{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -156,7 +157,7 @@ function sampleRows(){
   const pick=(arr,wts)=>{let t=Math.random()*wts.reduce((p,q)=>p+q,0);for(let i=0;i<arr.length;i++){t-=wts[i];if(t<=0)return arr[i]}return arr[arr.length-1]};
   const pickWords=(pool,n)=>shuffle(pool).slice(0,n);
   const out=[];
-  const todayPool=[...W.Steady[0],...W.Steady[1],...W.Steady[1],...W.Connected[0],'Silos','Territorial','Conflict-avoidant','Defensive','Reactive','Caring','Family','Team'];
+  const todayPool=[...W.Steady[0],...W.Steady[1],...W.Steady[1],...W.Connected[0],'Silos','Territorial','Conflict-avoidant','Defensive','Caring','Family','Team','Respectful','Open','Improving','Resilient'];
   const neededPool=[...W.Connected[0],...W.Driven[0],'Candid','Open','Transparent','Trusting','Empowered','Respectful','Improving','Reflective','Consistent','Reliable'];
   const comments={
    open_results:['Proud of our community impact; worried about turnover.','Patient outcomes are strong in some clinics but not all.','We do great work but cannot always show it in numbers.','Engagement scores are flat.'],
@@ -260,6 +261,7 @@ function draw(){
   const g=$('grp').value, gl=g&&g!=='__all'?` · ${esc(g)}`:'';
   const rate=inv>0?` of ${inv} invited (${Math.round(100*a.n/inv)}%)`:'';
   const top=a.tRank[0], need=a.nRank[0];
+  document.title='Culture ROADmap report, '+($('org').value||'organization')+(g&&g!=='__all'?', '+g:'');
   const sum=`Today, ${org} reads as a <b>${top}</b> culture${a.flags.length?`, with signs that its ${a.flags[0]} side has been overdone`:''}. The culture you need is more <b>${a.build}</b>. The biggest barrier is <b>${a.hRank[0]}</b>, which scores ${a.HL[a.hRank[0]].toFixed(1)} out of 5.`;
   const keys=recKeys(a), recs=keys.map((k,i)=>LIB.rec[k][+($('rp'+i)?.value||0)]||LIB.rec[k][0]);
   $('rep').innerHTML=`
@@ -277,7 +279,7 @@ function draw(){
   <section><h2>Your culture today: ${top}</h2><p>${LIB.today[top]}</p>
   ${a.flags.map(s=>`<div class="warn"><b>${LIB.over[s][0]}</b> ${a.OV[s]}% of respondents ${LIB.over[s][1]}</div>`).join('')}</section>
 
-  <section><h2>The culture you need: ${need}</h2><p>${LIB.needed[need]}</p></section>
+  <section><h2>The culture you need: more ${a.build}</h2><p>${LIB.needed[a.build]}</p>${need===top?`<p>${top} remains the strongest style in both views. The shift your people describe is about adding more ${a.build}, not replacing what works.</p>`:`<p>Overall, your people want ${need} to become the strongest style.</p>`}</section>
 
   <section><h2>What to build and what to let go</h2><div class="two">
   <div class="box"><h3>${LIB.build[a.build][0]}</h3><p>${LIB.build[a.build][1]}</p><p class="small">${a.build} rises ${a.G[a.build]} points from today to the culture you need.</p></div>
