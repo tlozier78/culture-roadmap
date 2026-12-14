@@ -19,7 +19,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .wrap{max-width:980px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @page{size:letter;margin:0}
-@media print{.controls,.topbar{display:none!important}body{background:#fff;color:#1F3556;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{max-width:none;padding:0.55in 0.6in}.rep{padding:0}.rep section{break-inside:avoid}}
+@media print{.controls,.topbar{display:none!important}body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -85,44 +85,92 @@ textarea{min-height:110px}
 </div></div>
 
 <style>
-.rep{padding:30px 0 60px}
-.rep section{margin:0 0 34px}
-.rep h2{font-size:clamp(24px,3.4vw,30px);margin-bottom:10px}
-.rep h3{font-size:19px;margin:16px 0 4px}
-.cover{background:var(--g);color:#fff;border-radius:16px;padding:30px}
-.cover .k{color:#d6db9c;font-weight:800}
-.cover h1{font-size:clamp(30px,5vw,44px);margin:6px 0 10px}
-.cover p{margin:0;color:#d3d9e8}
-.glance{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--gl);border-radius:16px;padding:22px}
-@media(max-width:720px){.glance{grid-template-columns:minmax(0,1fr)}}
-.glance .sum{font-size:19px;font-weight:600}
-.legend{display:flex;gap:16px;font-size:14px;color:var(--soft);justify-content:center;margin-top:6px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-.bars .r{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center;margin:10px 0}
-.bars .b{display:grid;gap:4px}
-.bars .b div{display:grid;grid-template-columns:minmax(0,1fr) 2.6em;gap:8px;align-items:center;font-size:14px}
-.bars u{display:block;height:11px;border-radius:6px;background:var(--line);overflow:hidden;text-decoration:none}
-.bars u i{display:block;height:100%}
-.warn{border-left:4px solid var(--coral);padding:4px 0 4px 14px;margin:12px 0}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
-.box{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
-.band{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:12px;background:var(--gl);margin-left:6px}
-.band.low{background:var(--coral);color:#1F3556}
-.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-@media(max-width:820px){.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.road{grid-template-columns:minmax(0,1fr)}}
-.road div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--card)}
-.road b{display:block;color:var(--purple);font-size:15px;margin-bottom:4px}
-.road ul{margin:0;padding-left:1.1em;font-size:14px}
-.road .tbd{color:var(--soft);font-size:14px}
-ol.recs li{margin-bottom:10px}
-.ctaj{background:var(--g);color:#fff;border-radius:14px;padding:22px}
-.ctaj h2{color:#fff}.ctaj p{color:#d3d9e8;margin:0}
-.small{font-size:14px;color:var(--soft)}
-.empty{padding:40px 0;color:var(--soft)}
+.paper{background:light-dark(#d9dee7,#0b111c);padding:28px 0 60px;overflow-x:auto}
+.empty{max-width:816px;margin:0 auto;padding:40px 20px;color:var(--soft)}
+.page{width:8.5in;height:11in;margin:0 auto 28px;background:#fff;color:#1F3556;box-shadow:0 6px 28px rgba(15,23,38,.25);position:relative;overflow:hidden;display:flex;flex-direction:column;font-size:11pt;line-height:1.5;color-scheme:light}
+.strip{height:6px;flex:none;background:linear-gradient(90deg,#ED842D 0%,#C2477E 22%,#7D4A9E 42%,#3E5BA9 62%,#4E8F8A 80%,#A9C23F 100%)}
+.hd{flex:none;display:flex;justify-content:space-between;align-items:center;padding:.32in .6in .1in;font-size:8.5pt;color:#5A6475}
+.hd b{color:#1F3556;font-weight:800;font-size:10pt}
+.body{flex:1;padding:.12in .6in .1in;overflow:hidden}
+.ft{flex:none;display:flex;justify-content:space-between;align-items:center;padding:.12in .6in .3in;border-top:1px solid #E3E8F0;margin:0 .6in;padding-left:0;padding-right:0;font-size:8pt;color:#5A6475}
+.ft .pw{display:flex;align-items:center;gap:8px}.ft img{height:24px;display:block}
+.page h2{font-size:21pt;line-height:1.1;margin:.12in 0 .12in;font-weight:800;color:#1F3556}
+.page h3{font-size:12.5pt;margin:.14in 0 .04in;font-weight:800;color:#1F3556}
+.page p{margin:0 0 .08in}
+.lede{font-size:14.5pt;line-height:1.45;font-weight:600}
+.lede b{color:#6B5BA6}
+.muted{color:#5A6475;font-size:9pt}
+/* cover */
+.cover{background:#1F3556;color:#fff}
+.cover .in{flex:1;position:relative;padding:.75in .7in .6in;display:flex;flex-direction:column}
+.cover .brand{font-weight:800;font-size:15pt;color:#d6db9c}
+.cover .brand small{display:block;font-size:9.5pt;color:#c3cbe0;font-weight:600;margin-top:2px}
+.cover .kind{margin-top:1.9in;font-size:13pt;color:#C9CF7E;font-weight:700}
+.cover h1{font-size:40pt;line-height:1.05;margin:.08in 0 .12in;font-weight:800;max-width:5.6in;color:#fff}
+.cover .grp{font-size:15pt;color:#d3d9e8;font-weight:700;margin-bottom:.1in}
+.cover .meta{font-size:11pt;color:#d3d9e8}
+.cover .swoosh{width:3.4in;height:4px;border-radius:2px;background:linear-gradient(90deg,#7D4A9E,rgba(125,74,158,0));margin:.22in 0}
+.cover .flower{position:absolute;right:-1.15in;bottom:1.05in;width:4.9in;opacity:.95}
+.cover .pby{margin-top:auto;position:relative}
+.cover .pby span{display:block;font-size:9pt;color:#c3cbe0;margin-bottom:6px;font-weight:600}
+.cover .pby img{height:62px;display:block}
+/* glance */
+.glance{display:grid;grid-template-columns:1.15fr 1fr;gap:.3in;align-items:center;background:#EEF1F6;border-radius:12px;padding:.25in .3in}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.12in;margin:.22in 0 .1in}
+.kpi{border:1px solid #E3E8F0;border-radius:10px;padding:.12in .14in;border-top:4px solid #A5AE55}
+.kpi:nth-child(2){border-top-color:#1F3556}.kpi:nth-child(3){border-top-color:#6B5BA6}.kpi:nth-child(4){border-top-color:#ED842D}
+.kpi small{display:block;font-size:8pt;color:#5A6475;font-weight:700}
+.kpi strong{display:block;font-size:19pt;line-height:1.1;font-weight:800;margin:.04in 0 .02in}
+.kpi span{font-size:8.5pt;color:#5A6475}
+.legend{display:flex;gap:16px;font-size:8.5pt;color:#5A6475;justify-content:center;margin-top:4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.bars .r{display:grid;grid-template-columns:1.1in 1fr;gap:.14in;align-items:center;margin:.16in 0}
+.bars .r>span{font-weight:800;display:flex;align-items:center;gap:8px}
+.bars .r>span i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.bars .b{display:grid;gap:3px}
+.bars .b div{display:grid;grid-template-columns:1fr .35in;gap:8px;align-items:center;font-size:8.5pt;color:#5A6475}
+.bars u{display:block;height:12px;border-radius:5px;background:#E3E8F0;overflow:hidden;text-decoration:none}
+.bars u i{display:block;height:100%;border-radius:5px}
+/* culture */
+.tag{display:inline-block;font-size:8.5pt;font-weight:800;padding:2px 10px;border-radius:12px;color:#fff;vertical-align:4px;margin-left:6px}
+.warn{background:#FDF1E6;border-left:4px solid #ED842D;border-radius:0 8px 8px 0;padding:.08in .14in;margin:.08in 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.18in;margin-top:.06in}
+.card{border:1px solid #E3E8F0;border-radius:12px;padding:.16in .18in}
+.card .k{font-size:8.5pt;font-weight:800;color:#6B5BA6}
+.card.go{border-top:4px solid #A5AE55}.card.stop{border-top:4px solid #ED842D}
+/* health */
+.hgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.14in}
+.hcard{border:1px solid #E3E8F0;border-radius:12px;padding:.16in}
+.hcard .n{font-size:30pt;font-weight:800;line-height:1}
+.hcard .n small{font-size:10pt;color:#5A6475;font-weight:700}
+.pill{display:inline-block;font-size:8pt;font-weight:800;padding:2px 9px;border-radius:10px;margin:.06in 0}
+.pill.s0{background:#EEF3D6;color:#4d5520}.pill.s1{background:#EEF1F6;color:#1F3556}.pill.s2{background:#ED842D;color:#1F3556}
+.track{position:relative;height:8px;border-radius:4px;background:linear-gradient(90deg,#ED842D,#E9D9A0 50%,#A5AE55);margin:.06in 0 .03in}
+.track i{position:absolute;top:-4px;width:4px;height:16px;border-radius:2px;background:#1F3556;transform:translateX(-50%)}
+.tl{display:flex;justify-content:space-between;font-size:7.5pt;color:#5A6475;margin-bottom:.06in}
+/* roadmap */
+.rm{display:grid;grid-template-columns:repeat(4,1fr);gap:.1in}
+.rm .h{text-align:left;padding:.04in .02in}
+.rm .h b{display:block;font-size:24pt;line-height:1;color:#6B5BA6;font-weight:800}
+.rm .h span{font-size:9pt;font-weight:800}
+.rowlab{grid-column:1/-1;font-size:10pt;font-weight:800;color:#fff;background:#1F3556;border-radius:6px;padding:.05in .12in;margin-top:.06in}
+.rowlab.d{background:#6B5BA6}
+.cell{border:1px solid #E3E8F0;border-radius:8px;padding:.12in;font-size:9.5pt;min-height:1.6in}
+.cell ul{margin:0;padding-left:1.05em}.cell li{margin-bottom:.03in}
+.cell .tbd{color:#5A6475}
+/* next */
+.recs{display:grid;gap:.12in;margin:.08in 0 .2in}
+.rec{display:grid;grid-template-columns:.5in 1fr;gap:.12in;align-items:center;border:1px solid #E3E8F0;border-radius:12px;padding:.14in .16in}
+.rec b{font-size:24pt;font-weight:800;color:#6B5BA6;text-align:center}
+.rec small{display:block;font-size:8pt;font-weight:800;color:#5A6475}
+.cta{display:grid;grid-template-columns:1fr 1.7in;gap:.25in;align-items:center;background:#1F3556;color:#fff;border-radius:14px;padding:.25in .3in}
+.cta h2{color:#fff;margin-top:0;font-size:17pt}.cta p{color:#d3d9e8}.cta img{width:100%;display:block}
+.about{margin-top:.22in;font-size:8.5pt;color:#5A6475}
+.about h3{font-size:10pt}
+@media print{.paper{background:#fff;padding:0;overflow:visible}.page{margin:0;box-shadow:none;break-after:page}.page:last-child{break-after:auto}}
 </style>
-<div class="wrap"><div class="rep" id="rep"><p class="empty">Load a results file or the sample data to see the report.</p></div></div>
+<div class="paper"><div id="rep"><p class="empty">Load a results file or the sample data to see the report.</p></div></div>
+
 
 <script>
 {
@@ -257,54 +305,86 @@ function draw(){
   if(rows.length<5){$('rep').innerHTML='<p class="empty">At least 5 responses are needed to produce a report for this selection.</p>';$('comments').value='';return}
   const a=agg(rows); $('comments').value=comments(rows);
   if(!$('recpick').dataset.k||$('recpick').dataset.k!==recKeys(a).join()){renderRecPick(a);$('recpick').dataset.k=recKeys(a).join()}
-  const org=esc($('org').value||'Your organization'), inv=parseInt($('inv').value,10);
-  const g=$('grp').value, gl=g&&g!=='__all'?` · ${esc(g)}`:'';
-  const rate=inv>0?` of ${inv} invited (${Math.round(100*a.n/inv)}%)`:'';
-  const top=a.tRank[0], need=a.nRank[0];
-  document.title='Culture ROADmap report, '+($('org').value||'organization')+(g&&g!=='__all'?', '+g:'');
-  const sum=`Today, ${org} reads as a <b>${top}</b> culture${a.flags.length?`, with signs that its ${a.flags[0]} side has been overdone`:''}. The culture you need is more <b>${a.build}</b>. The biggest barrier is <b>${a.hRank[0]}</b>, which scores ${a.HL[a.hRank[0]].toFixed(1)} out of 5.`;
+  const orgRaw=$('org').value||'Your organization', org=esc(orgRaw), inv=parseInt($('inv').value,10);
+  const g=$('grp').value, grp=g&&g!=='__all'?esc(g):'';
+  const top=a.tRank[0], need=a.nRank[0], low=a.hRank[0];
+  document.title='Culture ROADmap report, '+orgRaw+(grp?', '+g:'');
+  const rate=inv>0?Math.round(100*a.n/inv)+'% of '+inv+' invited':'respondents';
+  const sum=`Today, ${org} reads as a <b>${top}</b> culture${a.flags.length?`, with signs that its ${a.flags[0]} side has been overdone`:''}. The culture you need is more <b>${a.build}</b>. The biggest barrier is <b>${low}</b>, which scores ${a.HL[low].toFixed(1)} out of 5.`;
   const keys=recKeys(a), recs=keys.map((k,i)=>LIB.rec[k][+($('rp'+i)?.value||0)]||LIB.rec[k][0]);
-  $('rep').innerHTML=`
-  <section class="cover"><div class="k">Culture ROADmap Organization Assessment</div><h1>${org}${gl}</h1>
-  <p>${esc($('dates').value)}${$('dates').value?' · ':''}${a.n} respondents${rate}</p></section>
+  const recLab=k=>k.startsWith('low-')?'Strengthen '+k.slice(4):k.startsWith('build-')?'Build more '+k.slice(6):'Ease the overdone '+k.slice(5)+' side';
+  let pg=1;
+  const page=(title,inner)=>{pg++;return `<div class="page"><div class="strip"></div>
+    <div class="hd"><span><b>Culture ROADmap</b> · ${title}</span><span>${org}${grp?' · '+grp:''}</span></div>
+    <div class="body">${inner}</div>
+    <div class="ft"><span>Page ${pg}</span><span class="pw">Powered by <img src="assets/jji-logo.png" alt="Jordan Johnson, Inc."></span></div></div>`};
+  const cell=id=>{const l=lines(id);return `<div class="cell">${l.length?`<ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<span class="tbd">To be completed in the facilitated session.</span>'}</div>`};
+  const healthCard=h=>{const v=a.HL[h],b=band(v);return `<div class="hcard"><h3 style="margin-top:0">${h}</h3><div class="n">${v.toFixed(1)} <small>of 5</small></div>
+    <div class="track"><i style="left:${((v-1)/4*100).toFixed(1)}%"></i></div><div class="tl"><span>1</span><span>3</span><span>5</span></div>
+    <span class="pill s${b}">${BANDS[b]}</span><p style="font-size:10pt">${LIB.health[h][b]}</p>
+    <p class="muted">Word sort: healthy ${h} words picked ${a.CK[h].hp} times, warning-sign words ${a.CK[h].lp} times.</p></div>`};
 
-  <section><h2>At a glance</h2><div class="glance"><div><p class="sum">${sum}</p></div><div>${map(a)}</div></div></section>
+  const cover=`<div class="page cover"><div class="in">
+    <div class="brand">Culture ROADmap<small>Powered by Jordan Johnson, Inc.</small></div>
+    <div class="kind">Organization Assessment</div>
+    <h1>${org}</h1>${grp?`<div class="grp">${grp}</div>`:''}
+    <div class="meta">${esc($('dates').value)}${$('dates').value?'<br>':''}${a.n} respondents${inv>0?`, ${Math.round(100*a.n/inv)}% of ${inv} invited`:''}</div>
+    <div class="swoosh"></div>
+    <img class="flower" src="assets/jji-flower.png" alt="">
+    <div class="pby"><span>Powered by</span><img src="assets/jji-logo-white.png" alt="Jordan Johnson, Inc."></div>
+  </div><div class="strip"></div></div>`;
 
-  <section><h2>Style scores</h2>
-  <div class="bars">${S.map(s=>`<div class="r"><span><b>${s}</b></span><div class="b">
-   <div><u><i style="width:${a.T[s]}%;background:#1F3556"></i></u><span>${a.T[s]}</span></div>
-   <div><u><i style="width:${a.N[s]}%;background:#6B5BA6"></i></u><span>${a.N[s]}</span></div></div></div>`).join('')}</div>
-  <div class="legend" style="justify-content:flex-start"><span><i style="background:#1F3556"></i>Today</span><span><i style="background:#6B5BA6"></i>The culture you need</span></div></section>
+  const p2=page('At a glance',`<h2>At a glance</h2>
+    <div class="glance"><p class="lede">${sum}</p><div>${map(a)}</div></div>
+    <div class="kpis">
+      <div class="kpi"><small>Respondents</small><strong>${a.n}</strong><span>${rate}</span></div>
+      <div class="kpi"><small>Culture today</small><strong>${top}</strong><span>Strongest style today</span></div>
+      <div class="kpi"><small>Culture you need</small><strong>More ${a.build}</strong><span>Largest increase needed</span></div>
+      <div class="kpi"><small>Biggest barrier</small><strong>${low}</strong><span>${a.HL[low].toFixed(1)} out of 5</span></div>
+    </div>
+    <h3>Style scores</h3>
+    <div class="bars">${S.map(s=>`<div class="r"><span><i style="background:${COLORS[s]}"></i>${s}</span><div class="b">
+      <div><u><i style="width:${a.T[s]}%;background:#1F3556"></i></u><span>${a.T[s]}</span></div>
+      <div><u><i style="width:${a.N[s]}%;background:#6B5BA6"></i></u><span>${a.N[s]}</span></div></div></div>`).join('')}</div>
+    <div class="legend" style="justify-content:flex-start"><span><i style="background:#1F3556"></i>Today</span><span><i style="background:#6B5BA6"></i>The culture you need</span></div>`);
 
-  <section><h2>Your culture today: ${top}</h2><p>${LIB.today[top]}</p>
-  ${a.flags.map(s=>`<div class="warn"><b>${LIB.over[s][0]}</b> ${a.OV[s]}% of respondents ${LIB.over[s][1]}</div>`).join('')}</section>
+  const p3=page('Your culture',`<h2>Your culture today <span class="tag" style="background:${COLORS[top]}">${top}</span></h2>
+    <p>${LIB.today[top]}</p>
+    ${a.flags.map(s=>`<div class="warn"><b>${LIB.over[s][0]}</b> ${a.OV[s]}% of respondents ${LIB.over[s][1]}</div>`).join('')}
+    <h2 style="margin-top:.26in">The culture you need <span class="tag" style="background:${COLORS[a.build]}">More ${a.build}</span></h2>
+    <p>${LIB.needed[a.build]}</p>
+    <p>${need===top?`${top} remains the strongest style in both views. The shift your people describe is about adding more ${a.build}, not replacing what works.`:`Overall, your people want ${need} to become the strongest style.`}</p>
+    <h2 style="margin-top:.26in">What to build and what to let go</h2>
+    <div class="two">
+      <div class="card go"><div class="k">Build</div><h3 style="margin-top:.02in">${LIB.build[a.build][0]}</h3><p>${LIB.build[a.build][1]}</p><p class="muted">${a.build} rises ${a.G[a.build]} points from today to the culture you need.</p></div>
+      ${a.letgo?`<div class="card stop"><div class="k">Let go</div><h3 style="margin-top:.02in">${LIB.letgo[a.letgo][0]}</h3><p>${LIB.letgo[a.letgo][1]}</p><p class="muted">${a.letgo} falls ${-a.G[a.letgo]} points from today to the culture you need.</p></div>`
+        :'<div class="card stop"><div class="k">Let go</div><h3 style="margin-top:.02in">Nothing major to let go</h3><p>No style is meant to shrink much. The work is mostly about building.</p></div>'}
+    </div>`);
 
-  <section><h2>The culture you need: more ${a.build}</h2><p>${LIB.needed[a.build]}</p>${need===top?`<p>${top} remains the strongest style in both views. The shift your people describe is about adding more ${a.build}, not replacing what works.</p>`:`<p>Overall, your people want ${need} to become the strongest style.</p>`}</section>
+  const p4=page('Culture health',`<h2>Culture health</h2>
+    <p>Three habits make any culture healthier, whatever its style. Scores are the average of three statements each, rated from 1 (rarely true) to 5 (almost always true).</p>
+    <div class="hgrid">${H.map(healthCard).join('')}</div>
+    <h2 style="margin-top:.28in">How much people agree</h2>
+    <p>A shared view of the culture makes change easier. When people see it very differently, that is worth understanding before acting.</p>
+    ${a.spread.length?a.spread.map(x=>`<div class="warn">People see <b>${x}</b> very differently. That often means different parts of the organization have different experiences, and it is worth understanding why.</div>`).join(''):'<p><b>Answers were broadly consistent across respondents.</b></p>'}`);
 
-  <section><h2>What to build and what to let go</h2><div class="two">
-  <div class="box"><h3>${LIB.build[a.build][0]}</h3><p>${LIB.build[a.build][1]}</p><p class="small">${a.build} rises ${a.G[a.build]} points from today to the culture you need.</p></div>
-  ${a.letgo?`<div class="box"><h3>${LIB.letgo[a.letgo][0]}</h3><p>${LIB.letgo[a.letgo][1]}</p><p class="small">${a.letgo} falls ${-a.G[a.letgo]} points from today to the culture you need.</p></div>`:'<div class="box"><h3>Nothing major to let go</h3><p>No style is meant to shrink much. The work is mostly about building.</p></div>'}
-  </div></section>
+  const p5=page('Draft Culture ROADmap',`<h2>Draft Culture ROADmap</h2>
+    <p>Built from your people’s own words. This is a starting point to refine with your leadership team.</p>
+    <div class="rm">
+      <div class="h"><b>R</b><span>Results</span></div><div class="h"><b>O</b><span>Observable behaviors</span></div><div class="h"><b>A</b><span>Accelerators</span></div><div class="h"><b>D</b><span>Decelerators</span></div>
+      <div class="rowlab">Current state</div>${cell('cR')}${cell('cO')}${cell('cA')}${cell('cD')}
+      <div class="rowlab d">Desired state</div>${cell('dR')}${cell('dO')}${cell('dA')}${cell('dD')}
+    </div>`);
 
-  <section><h2>Culture health</h2>
-  ${H.map(h=>{const v=a.HL[h],b=band(v);return `<h3>${h} <span class="band ${b===2?'low':''}">${BANDS[b]} · ${v.toFixed(1)} of 5</span></h3><p>${LIB.health[h][b]}</p><p class="small">In the word sort, people picked healthy ${h} words ${a.CK[h].hp} times and warning-sign words ${a.CK[h].lp} times.</p>`}).join('')}</section>
+  const p6=page('Next steps',`<h2>Recommended next steps</h2>
+    <div class="recs">${recs.map((r,i)=>`<div class="rec"><b>${i+1}</b><div><small>${recLab(keys[i])}</small>${esc(r)}</div></div>`).join('')}</div>
+    <div class="cta"><div><h2>Next step with Jordan Johnson, Inc.</h2><p>Your draft Culture ROADmap is a starting point. In a facilitated Culture ROADmap session, your leadership team refines it, agrees on the behaviors that will define your culture, and builds the plan to get there.</p><p style="margin:0">Culture ROADmap is part of the Evaluate and Engage stages of Jordan Johnson, Inc.’s Five E’s to Extraordinary.</p></div><img src="assets/five-es.png" alt="Five E's to Extraordinary"></div>
+    <div class="about"><h3>About this report</h3>
+    <p>Each respondent picked the statements most and least like the culture today and the culture needed, rated nine culture health statements, chose words for both, and answered five open questions. Responses are anonymous, and no group of fewer than five people is reported. Style scores run from 0 to 100; health scores run from 1 to 5.</p>
+    <p>Culture ROADmap was developed by Jan Johnson and Travis Lozier, Jordan Johnson, Inc. © ${new Date().getFullYear()} Jordan Johnson, Inc. Culture ROADmap is for organizational development. It is not designed or validated for hiring or other employment decisions.</p></div>`);
 
-  <section><h2>How much people agree</h2>
-  <p>A shared view of the culture makes change easier. When people see it very differently, that is worth understanding before acting.</p>
-  ${a.spread.length?a.spread.map(x=>`<p class="warn">People see <b>${x}</b> very differently. That often means different parts of the organization have different experiences, and it is worth understanding why.</p>`).join(''):'<p>Answers were broadly consistent across respondents.</p>'}</section>
-
-  <section><h2>Draft Culture ROADmap</h2>
-  <p>Built from your people’s own words. This is a starting point to refine with your leadership team.</p>
-  <h3>Current state</h3><div class="road">${roadCol('Results','cR')}${roadCol('Observable behaviors','cO')}${roadCol('Accelerators','cA')}${roadCol('Decelerators','cD')}</div>
-  <h3>Desired state</h3><div class="road">${roadCol('Results','dR')}${roadCol('Observable behaviors','dO')}${roadCol('Accelerators','dA')}${roadCol('Decelerators','dD')}</div></section>
-
-  <section><h2>Recommended next steps</h2><ol class="recs">${recs.map(r=>`<li>${esc(r)}</li>`).join('')}</ol></section>
-
-  <section class="ctaj"><h2>Next step with Jordan Johnson, Inc.</h2><p>Your draft Culture ROADmap is a starting point. In a facilitated Culture ROADmap session, your leadership team refines it, agrees on the behaviors that will define your culture, and builds the plan to get there.</p></section>
-
-  <section><h2>About this report</h2>
-  <p class="small">Each respondent picked the statements most and least like the culture today and the culture needed, rated nine culture health statements, chose words for both, and answered five open questions. Responses are anonymous, and no group of fewer than five people is reported. Style scores run from 0 to 100; health scores run from 1 to 5.</p>
-  <p class="small">Culture ROADmap was developed by Jan Johnson and Travis Lozier, Jordan Johnson, Inc. © ${new Date().getFullYear()} Jordan Johnson, Inc. Culture ROADmap is for organizational development. It is not designed or validated for hiring or other employment decisions.</p></section>`;
+  $('rep').innerHTML=cover+p2+p3+p4+p5+p6;
+  requestAnimationFrame(()=>document.querySelectorAll('#rep .body').forEach(b=>{const c=b.firstElementChild?b:null;if(!c)return;b.innerHTML='<div class="fit">'+b.innerHTML+'</div>';const f=b.firstElementChild;let s=1;while(f.scrollHeight*s>b.clientHeight&&s>0.72){s-=0.03;f.style.zoom=s}}));
 }
 
 function loaded(rows,label){
