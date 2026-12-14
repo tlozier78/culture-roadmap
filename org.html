@@ -8,6 +8,7 @@
 <meta name="claude:search" content="The employee survey for the Culture ROADmap Organization Assessment. Staff anonymously pick the statements most and least like their culture today and the culture their organization needs, rate culture health, sort culture words, and answer five ROADmap questions. Navy header with a clean survey card.">
 <script src="config.js" onerror="void 0"></script>
 <script src="shared.js"></script>
+<link rel="icon" type="image/png" href="assets/jji-flower.png">
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1726);--ink:light-dark(#1F3556,#e6ebf3);--soft:light-dark(#5A6475,#a8b2c3);--line:light-dark(#E3E8F0,#2a3548);--card:light-dark(#ffffff,#162033);--g:#1F3556;--gl:light-dark(#EEF1F6,#1b273b);--lime:#C9CF7E;--coral:#ED842D;--pick:light-dark(#1F3556,#a9b8dc);--pickink:light-dark(#ffffff,#0f1726);--purple:light-dark(#6B5BA6,#a99be0)}
@@ -18,24 +19,28 @@ h1,h2,h3{line-height:1.12;margin:0 0 .4em;font-weight:800}
 button{font:inherit;cursor:pointer}
 button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.strip{height:6px;background:linear-gradient(90deg,#ED842D 0%,#C2477E 22%,#7D4A9E 42%,#3E5BA9 62%,#4E8F8A 80%,#A9C23F 100%)}
+.afoot{border-top:1px solid var(--line);padding:18px 0 28px;font-size:13px;color:var(--soft)}.afoot .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.afoot .pw{display:flex;align-items:center;gap:8px;font-weight:600}.afoot img{height:30px;width:auto}.afoot a{color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
 header{background:var(--g);color:#fff;padding:26px 0 24px}
-header .brand{font-weight:800;font-size:18px;color:#d6db9c}
+header .brand{font-weight:800;font-size:18px;color:#d6db9c;display:flex;align-items:center;gap:10px;line-height:1.15}header .brand img{height:34px}header .brand small{display:block;font-size:11.5px;font-weight:600;color:#c3cbe0}
+header{position:relative;overflow:hidden}.hflower{position:absolute;right:-90px;top:-70px;width:300px;opacity:.1;pointer-events:none}
 header h1{font-size:clamp(26px,5vw,38px);margin:6px 0 0}
 .bar{height:6px;background:rgba(255,255,255,.18);border-radius:3px;margin-top:18px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--lime);transition:width .3s}
 .note{font-size:13px;color:#c3cbe0;margin-top:10px}
 </style>
-<header><div class="wrap">
-<div class="brand">Culture ROADmap</div>
+<header><img class="hflower" src="assets/jji-flower.png" alt=""><div class="wrap" style="position:relative">
+<div class="brand"><img src="assets/jji-flower.png" alt=""><span>Culture ROADmap Organization Assessment<small>Powered by Jordan Johnson, Inc.</small></span></div>
 <h1 id="orgname">Organization Assessment</h1>
 <div class="bar"><i id="prog"></i></div>
 <div class="note">Anonymous. Results are only reported for groups of five or more.</div>
 </div></header>
+<div class="strip"></div>
 
 <style>
 main{padding:26px 0 60px}
@@ -63,11 +68,12 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px sol
 .btn{min-height:46px;padding:0 22px;border-radius:8px;border:0;background:var(--g);color:#fff;font-weight:700}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .err{color:var(--coral);font-size:14px;min-height:1.4em;margin-top:8px;font-weight:600}
-.done{background:var(--gl);border-radius:14px;padding:26px}
+.done{background:#1F3556;color:#fff;border-radius:16px;padding:28px;overflow:hidden}.done h2{color:#fff}.done p{color:#d3d9e8}.done a{color:#d6db9c}
 .done a{color:var(--purple);font-weight:700}
 .demo{font-size:13px;background:var(--gl);border-radius:8px;padding:8px 12px;margin-bottom:16px}
 </style>
 <main><div class="wrap" id="app"><p>Loading your organization's survey...</p></div></main>
+<div class="afoot"><div class="wrap"><span>Culture ROADmap &copy; 2026 Jordan Johnson, Inc. · <a href="privacy.html">Privacy notice</a></span><span class="pw">Powered by <img src="assets/jji-logo.png" alt="Jordan Johnson, Inc."></span></div></div>
 
 <script>
 {

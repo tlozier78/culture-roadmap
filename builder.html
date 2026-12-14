@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="Internal report builder for the Culture ROADmap Organization Assessment. A consultant loads an exported results file, chooses a group, pastes a draft Culture ROADmap, and gets a finished leader report with a culture map, style gaps, health scores and recommendations, ready to save as a PDF.">
 <script src="shared.js"></script>
+<link rel="icon" type="image/png" href="assets/jji-flower.png">
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1726);--ink:light-dark(#1F3556,#e6ebf3);--soft:light-dark(#5A6475,#a8b2c3);--line:light-dark(#E3E8F0,#2a3548);--card:light-dark(#ffffff,#162033);--g:#1F3556;--gl:light-dark(#EEF1F6,#1b273b);--lime:#C9CF7E;--coral:#ED842D;--purple:light-dark(#6B5BA6,#a99be0)}
@@ -19,12 +20,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .wrap{max-width:980px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @page{size:letter;margin:0}
-@media print{.controls,.topbar{display:none!important}body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.controls,.topbar,.tstrip{display:none!important}body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
 <style>
-.topbar{background:var(--g);color:#fff;padding:22px 0}
+.topbar{background:var(--g);color:#fff;padding:22px 0}.topbar .w0{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.topbar img{height:40px}.tstrip{height:6px;background:linear-gradient(90deg,#ED842D 0%,#C2477E 22%,#7D4A9E 42%,#3E5BA9 62%,#4E8F8A 80%,#A9C23F 100%)}
 .topbar b{color:#d6db9c}
 .topbar h1{font-size:clamp(24px,4vw,32px);margin:4px 0 0}
 .controls{padding:24px 0;border-bottom:1px solid var(--line)}
@@ -43,7 +44,7 @@ textarea{min-height:110px}
 .rg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:700px){.rg{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="topbar"><div class="wrap"><b>Culture ROADmap</b><h1>Organization Assessment report builder</h1></div></div>
+<div class="topbar"><div class="wrap w0"><div><b>Culture ROADmap</b><h1>Organization Assessment report builder</h1></div><img src="assets/jji-logo-white.png" alt="Jordan Johnson, Inc."></div></div><div class="tstrip"></div>
 
 <div class="controls"><div class="wrap">
 <div class="step"><h2>1. Load results</h2>

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Culture ROADmap Individual Profile</title>
 <script src="config.js" onerror="void 0"></script>
+<link rel="icon" type="image/png" href="assets/jji-flower.png">
 <meta name="claude:search" content="A prototype website for Culture ROADmap with a landing page explaining the four culture styles, the ROAD framework and an organization offering, plus the Individual Profile, a short workplace culture assessment. A person picks the statements most and least like their best workplace, rates their own habits, sorts culture words, and gets a full report on their culture style, blend, drains, friction points and health habits. Deep green header with a clean white survey card, similar to a DiSC style profile.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -17,6 +18,7 @@ h1,h2,h3{font-family:"Nunito Sans",Avenir,sans-serif;line-height:1.1;margin:0 0 
 button{font:inherit;cursor:pointer}
 button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.strip{height:6px;background:linear-gradient(90deg,#ED842D 0%,#C2477E 22%,#7D4A9E 42%,#3E5BA9 62%,#4E8F8A 80%,#A9C23F 100%)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -25,18 +27,25 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 .w2{max-width:1180px;margin:0 auto;padding:0 20px}
 .top{background:var(--g);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
 .top .w2{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
-.logo{font-family:"Nunito Sans",Avenir,sans-serif;font-weight:700;font-size:20px;color:#fff;text-decoration:none}
+.logo{font-family:"Nunito Sans",Avenir,sans-serif;font-weight:800;font-size:20px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;line-height:1.15}
+.logo img{height:34px;width:auto}
+.logo small{display:block;font-size:11.5px;font-weight:600;color:#c3cbe0}
 .top nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .top nav a{color:#d6db9c;text-decoration:none;font-size:15px}
 .top nav a.go{background:var(--lime);color:var(--g);font-weight:600;padding:9px 16px;border-radius:8px}
 @media(max-width:700px){.top nav a:not(.go){display:none}}
 </style>
-<div class="top"><div class="w2"><a class="logo" href="#home">Culture ROADmap</a>
+<div class="top"><div class="w2"><a class="logo" href="#home"><img src="assets/jji-flower.png" alt=""><span>Culture ROADmap<small>Powered by Jordan Johnson, Inc.</small></span></a>
 <nav><a href="#how">How it works</a><a href="#styles">The four styles</a><a href="#organizations">For organizations</a><a class="go" href="#assessment">Take the assessment</a></nav></div></div>
+<div class="strip"></div>
 
 <div id="landing">
 <style>
-.hero2{background:var(--g);color:#fff;padding:48px 0 64px}
+.hero2{background:var(--g);color:#fff;padding:48px 0 64px;position:relative;overflow:hidden}
+.hero2 .w2{position:relative}
+.hflower{position:absolute;left:-150px;bottom:-190px;width:430px;opacity:.09;pointer-events:none}
+.hpby{display:flex;align-items:center;gap:12px;margin-top:26px;color:#c3cbe0;font-size:13px;font-weight:600}
+.hpby img{height:44px;width:auto}
 .hero2 .w2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
 @media(max-width:820px){.hero2 .w2{grid-template-columns:minmax(0,1fr)}}
 .hero2 h1{font-size:clamp(36px,5.6vw,54px);line-height:1.05;margin:0 0 18px}
@@ -52,11 +61,12 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 .m1{background:#6B5BA6;color:#fff}.m2{background:#ED842D;color:#1F3556}.m3{background:#2E7D86;color:#fff}.m4{background:#A5AE55;color:#1F3556}
 .axis{display:flex;justify-content:space-between;font-size:13px;color:#a9b4cc;margin-top:10px}
 </style>
-<section class="hero2"><div class="w2">
+<section class="hero2"><img class="hflower" src="assets/jji-flower.png" alt=""><div class="w2">
 <div>
 <h1>Find the culture where you do your best work.</h1>
 <p>Culture ROADmap is a 10-minute assessment that shows your culture style, what drains you, and how your everyday actions shape the people around you.</p>
 <div class="ctas"><a class="cta1" href="#assessment">Take the assessment</a><a class="cta2" href="#sample">See a sample report</a></div>
+<div class="hpby">Powered by <img src="assets/jji-logo-white.png" alt="Jordan Johnson, Inc."></div>
 <div class="small">Developed by Jan Johnson and Travis Lozier of Jordan Johnson, Inc.</div>
 </div>
 <div><div class="map">
@@ -110,7 +120,8 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 <style>
 .sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 @media(max-width:700px){.sgrid{grid-template-columns:minmax(0,1fr)}}
-.sgrid div{border:1px solid var(--line);border-radius:14px;padding:24px}
+.sgrid div{border:1px solid var(--line);border-radius:14px;padding:24px;border-top:5px solid #6B5BA6}
+.sgrid div:nth-child(2){border-top-color:#ED842D}.sgrid div:nth-child(3){border-top-color:#2E7D86}.sgrid div:nth-child(4){border-top-color:#A5AE55}
 .sgrid h3{font-size:26px;margin:0 0 6px}
 .sgrid .t{font-style:italic;color:var(--soft);margin:0 0 10px}
 .sgrid p{margin:0}
@@ -160,12 +171,18 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 </ul></div></section>
 
 <style>
-.foot2{padding:32px 0;font-size:14px;color:var(--soft)}
-.foot2 a{color:var(--pick)}
+.foot2{background:#1F3556;color:#d3d9e8;font-size:14px}
+.foot2 .w2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;padding-top:36px;padding-bottom:36px}
+@media(max-width:720px){.foot2 .w2{grid-template-columns:minmax(0,1fr)}}
+.foot2 .fpb{display:flex;align-items:center;gap:12px;color:#c3cbe0;font-weight:600;margin-bottom:14px}.foot2 .fpb img{height:46px;width:auto}
+.foot2 p{margin:0 0 8px;max-width:60ch}.foot2 a{color:#d6db9c}
+.foot2 ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.foot2 b{color:#fff;display:block;margin-bottom:10px}
 </style>
-<footer class="foot2"><div class="w2">
-<p>Culture ROADmap was developed by Jan Johnson and Travis Lozier, <a href="https://jordanjohnsoninc.com/">Jordan Johnson, Inc.</a> &copy; 2026 Jordan Johnson, Inc.</p>
-<p>Culture ROADmap is for personal and organizational development. It is not designed or validated for hiring or other employment decisions. <a href="privacy.html">Privacy notice</a></p>
+<footer class="foot2"><div class="strip"></div><div class="w2">
+<div><div class="fpb">Powered by <img src="assets/jji-logo-white.png" alt="Jordan Johnson, Inc."></div>
+<p>Culture ROADmap was developed by Jan Johnson and Travis Lozier, Jordan Johnson, Inc. &copy; 2026 Jordan Johnson, Inc.</p>
+<p>Culture ROADmap is for personal and organizational development. It is not designed or validated for hiring or other employment decisions.</p></div>
+<div><b>Culture ROADmap</b><ul><li><a href="#assessment">Take the Individual Profile</a></li><li><a href="#organizations">Organization Assessment</a></li><li><a href="privacy.html">Privacy notice</a></li><li><a href="https://jordanjohnsoninc.com/">jordanjohnsoninc.com</a></li></ul></div>
 </div></footer>
 </div>
 
@@ -184,6 +201,7 @@ header p{margin:.4em 0 0;color:var(--lime);max-width:60ch}
 <div class="bar"><i id="prog"></i></div>
 <div class="proto" id="proto"></div>
 </div></header>
+<div class="strip"></div>
 
 <style>
 main{padding:28px 0 60px}
@@ -205,7 +223,8 @@ main{padding:28px 0 60px}
 .chip:disabled{opacity:.35;cursor:default}
 .count{font-weight:600;margin-bottom:12px}
 label{display:block;font-weight:600;margin:14px 0 6px}
-.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}.chk input{width:22px;height:22px;flex:none;margin-top:2px}
+.afoot{border-top:1px solid var(--line);padding:18px 0 28px;font-size:13px;color:var(--soft)}.afoot .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.afoot .pw{display:flex;align-items:center;gap:8px;font-weight:600}.afoot img{height:30px;width:auto}.afoot a{color:var(--soft)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}.chk input{width:22px;height:22px;flex:none;margin-top:2px}.chk a{color:var(--purple);font-weight:700}
 input,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 textarea{min-height:96px}
 .nav{display:flex;gap:10px;justify-content:space-between;margin-top:24px;flex-wrap:wrap}
@@ -216,6 +235,7 @@ textarea{min-height:96px}
 .err{color:var(--coral);font-size:14px;min-height:1.4em;margin-top:8px}
 </style>
 <main><div class="wrap" id="app"></div></main>
+<div class="afoot" id="afoot"><div class="wrap"><span>Culture ROADmap &copy; 2026 Jordan Johnson, Inc. · <a href="privacy.html">Privacy notice</a></span><span class="pw">Powered by <img src="assets/jji-logo.png" alt="Jordan Johnson, Inc."></span></div></div>
 </div>
 
 <style>
@@ -284,7 +304,7 @@ ul.q{padding-left:1.2em;margin:6px 0 0}ul.q li{margin-bottom:6px}
 .copied{font-size:14px;color:var(--soft);margin-left:8px}
 @page{size:letter;margin:0}
 @media print{
-  .top,#landing,#assess>header,.nav.acts,.proto{display:none!important}
+  .top,#landing,#assess>header,.nav.acts,.proto,.afoot,.strip:not(.icov .strip){display:none!important}
   main{padding:0}main>.wrap{max-width:none;padding:0}
   body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .ir{color-scheme:light;font-size:10.5pt}
@@ -402,8 +422,8 @@ function render(){
     <label for="nm">First name</label><input id="nm" value="${esc(ans.name)}" autocomplete="given-name">
     <label for="em">Email</label><input id="em" type="email" value="${esc(ans.email)}" autocomplete="email">
     <p class="lead" style="font-size:14px;margin-top:8px">We use your email to send you your results and, only if you say yes below, occasional updates.</p>
-    <label class="chk"><input type="checkbox" id="cs" ${ans.consent?'checked':''}> I have read the <a href="privacy.html" target="_blank">privacy notice</a> and agree to my answers being stored and used, without my name, to improve Culture ROADmap.</label>
-    <label class="chk"><input type="checkbox" id="op" ${ans.optin?'checked':''}> Send me occasional updates from Jordan Johnson, Inc. (optional)</label>
+    <label class="chk"><input type="checkbox" id="cs" ${ans.consent?'checked':''}><span>I have read the <a href="privacy.html" target="_blank">privacy notice</a> and agree to my answers being stored and used, without my name, to improve Culture ROADmap.</span></label>
+    <label class="chk"><input type="checkbox" id="op" ${ans.optin?'checked':''}><span>Send me occasional updates from Jordan Johnson, Inc. (optional)</span></label>
     <div class="err" id="err"></div>
     <div class="nav"><button class="link" id="sample">See a sample report</button><button class="btn" id="next">Start</button></div>`;
   } else if(k[0]==='A'){
@@ -435,7 +455,7 @@ function render(){
     <label for="d2">What is one thing a workplace can do that drains your energy?</label><textarea id="d2">${esc(ans.d2)}</textarea>
     <div class="nav"><button class="btn ghost" id="back">Back</button><button class="btn" id="next">See my report</button></div>`;
   } else h=report();
-  app.innerHTML=h;window.scrollTo(0,0);bind();
+  app.innerHTML=h;document.getElementById('afoot').hidden=(k==='R');window.scrollTo(0,0);bind();
 }
 const nav=()=>`<div class="nav"><button class="btn ghost" id="back">Back</button><button class="btn" id="next">Next</button></div>`;
 
