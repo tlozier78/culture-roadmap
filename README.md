@@ -25,3 +25,14 @@ Supabase dashboard > Table Editor > individual_responses (or pilot_interest). Us
 ## Keep-alive setup
 
 In GitHub: Settings > Secrets and variables > Actions > New repository secret. Add SUPABASE_URL and SUPABASE_KEY with the same values as config.js.
+
+## Organization Assessment
+
+| File | What it does |
+| --- | --- |
+| org.html | Anonymous employee survey. Link format: /org.html?c=CODE |
+| builder.html | JJI report builder. Load the org_responses CSV export, paste the draft ROADmap, print to PDF |
+| shared.js | Survey content, scoring and report text used by both pages |
+| supabase/schema-org.sql | Adds org_campaigns and org_responses with their security rules |
+
+To start a survey: Supabase > Table Editor > org_campaigns > Insert row. Set code (lowercase, no spaces, e.g. acme-2027), org_name, and optional groups. Send staff the link /org.html?c=acme-2027. Set is_open to false to close it.

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Culture ROADmap report builder</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Internal report builder for the Culture ROADmap Organization Assessment. A consultant loads an exported results file, chooses a group, pastes a draft Culture ROADmap, and gets a finished leader report with a culture map, style gaps, health scores and recommendations, ready to save as a PDF.">
+<script src="shared.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1726);--ink:light-dark(#1F3556,#e6ebf3);--soft:light-dark(#5A6475,#a8b2c3);--line:light-dark(#E3E8F0,#2a3548);--card:light-dark(#ffffff,#162033);--g:#1F3556;--gl:light-dark(#EEF1F6,#1b273b);--lime:#C9CF7E;--coral:#ED842D;--purple:light-dark(#6B5BA6,#a99be0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",Avenir,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0 0 .4em;font-weight:800}
+button,input,select,textarea{font:inherit;font-size:16px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.controls,.topbar{display:none!important}body{background:#fff;color:#1F3556}.rep section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<style>
+.topbar{background:var(--g);color:#fff;padding:22px 0}
+.topbar b{color:#d6db9c}
+.topbar h1{font-size:clamp(24px,4vw,32px);margin:4px 0 0}
+.controls{padding:24px 0;border-bottom:1px solid var(--line)}
+.step{border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px;background:var(--card)}
+.step h2{font-size:20px}
+.step p{color:var(--soft);margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-weight:700;font-size:14px;margin:8px 0 4px}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{min-height:110px}
+.btn{min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--g);color:#fff;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{font-size:14px;color:var(--soft)}
+.rg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.rg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="topbar"><div class="wrap"><b>Culture ROADmap</b><h1>Organization Assessment report builder</h1></div></div>
+
+<div class="controls"><div class="wrap">
+<div class="step"><h2>1. Load results</h2>
+<p>In Supabase, open Table Editor, then org_responses, then Export to CSV. Load that file here. The file stays on your computer; nothing is uploaded.</p>
+<div class="btns"><input type="file" id="file" accept=".csv,text/csv" style="max-width:340px"><button class="btn ghost" id="sample">Load sample data</button><span class="msg" id="loadmsg"></span></div></div>
+
+<div class="step"><h2>2. Report details</h2>
+<div class="grid">
+<div><label for="camp">Survey code</label><select id="camp"></select></div>
+<div><label for="grp">Group</label><select id="grp"></select></div>
+<div><label for="org">Organization name</label><input id="org"></div>
+<div><label for="inv">Number invited</label><input id="inv" inputmode="numeric"></div>
+<div><label for="dates">Survey dates</label><input id="dates"></div>
+</div>
+<p class="msg" id="grpmsg" style="margin-top:8px"></p></div>
+
+<div class="step"><h2>3. Draft the Culture ROADmap</h2>
+<p>Copy the comments below into our Claude project to draft the ROADmap, then paste each part into the boxes. One item per line.</p>
+<div class="btns" style="margin-bottom:10px"><button class="btn ghost" id="copy">Copy comments</button><span class="msg" id="copymsg"></span></div>
+<textarea id="comments" readonly style="min-height:90px"></textarea>
+<div class="rg" style="margin-top:12px">
+<div><h3>Current state</h3>
+<label for="cR">Results</label><textarea id="cR"></textarea>
+<label for="cO">Observable behaviors</label><textarea id="cO"></textarea>
+<label for="cA">Accelerators</label><textarea id="cA"></textarea>
+<label for="cD">Decelerators</label><textarea id="cD"></textarea></div>
+<div><h3>Desired state</h3>
+<label for="dR">Results</label><textarea id="dR"></textarea>
+<label for="dO">Observable behaviors</label><textarea id="dO"></textarea>
+<label for="dA">Accelerators</label><textarea id="dA"></textarea>
+<label for="dD">Decelerators</label><textarea id="dD"></textarea></div>
+</div></div>
+
+<div class="step"><h2>4. Recommendations</h2>
+<p>Action 1 is used by default. Swap in another if it fits this organization better.</p>
+<div class="grid" id="recpick"></div></div>
+
+<div class="btns"><button class="btn" id="print">Print or save as PDF</button><span class="msg">Choose "Save as PDF" in the print window.</span></div>
+</div></div>
+
+<style>
+.rep{padding:30px 0 60px}
+.rep section{margin:0 0 34px}
+.rep h2{font-size:clamp(24px,3.4vw,30px);margin-bottom:10px}
+.rep h3{font-size:19px;margin:16px 0 4px}
+.cover{background:var(--g);color:#fff;border-radius:16px;padding:30px}
+.cover .k{color:#d6db9c;font-weight:800}
+.cover h1{font-size:clamp(30px,5vw,44px);margin:6px 0 10px}
+.cover p{margin:0;color:#d3d9e8}
+.glance{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--gl);border-radius:16px;padding:22px}
+@media(max-width:720px){.glance{grid-template-columns:minmax(0,1fr)}}
+.glance .sum{font-size:19px;font-weight:600}
+.legend{display:flex;gap:16px;font-size:14px;color:var(--soft);justify-content:center;margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.bars .r{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center;margin:10px 0}
+.bars .b{display:grid;gap:4px}
+.bars .b div{display:grid;grid-template-columns:minmax(0,1fr) 2.6em;gap:8px;align-items:center;font-size:14px}
+.bars u{display:block;height:11px;border-radius:6px;background:var(--line);overflow:hidden;text-decoration:none}
+.bars u i{display:block;height:100%}
+.warn{border-left:4px solid var(--coral);padding:4px 0 4px 14px;margin:12px 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
+.band{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:12px;background:var(--gl);margin-left:6px}
+.band.low{background:var(--coral);color:#1F3556}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:820px){.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.road{grid-template-columns:minmax(0,1fr)}}
+.road div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--card)}
+.road b{display:block;color:var(--purple);font-size:15px;margin-bottom:4px}
+.road ul{margin:0;padding-left:1.1em;font-size:14px}
+.road .tbd{color:var(--soft);font-size:14px}
+ol.recs li{margin-bottom:10px}
+.ctaj{background:var(--g);color:#fff;border-radius:14px;padding:22px}
+.ctaj h2{color:#fff}.ctaj p{color:#d3d9e8;margin:0}
+.small{font-size:14px;color:var(--soft)}
+.empty{padding:40px 0;color:var(--soft)}
+</style>
+<div class="wrap"><div class="rep" id="rep"><p class="empty">Load a results file or the sample data to see the report.</p></div></div>
+
+<script>
+{
+const {S,H,A,B,W,wordOf,OPEN,scoreResponse,LIB,COLORS,esc,shuffle}=window.CR;
+const $=id=>document.getElementById(id);
+let ROWS=[];
+const BANDS=['Strong','Mixed','Needs attention'];
+const band=v=>v>=4?0:v>=3?1:2;
+
+function parseCSV(t){
+  const out=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===','){row.push(f);f=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);out.push(row);row=[];f=''}
+    else f+=c}
+  if(f!==''||row.length){row.push(f);out.push(row)}
+  const hd=out.shift()||[];
+  return out.filter(r=>r.length>1).map(r=>Object.fromEntries(hd.map((h,i)=>[h.trim(),r[i]])));
+}
+function normalize(raw){
+  return raw.map(r=>{
+    let a=r.answers;if(typeof a==='string'){try{a=JSON.parse(a)}catch(e){a=null}}
+    if(!a||!a.A||!a.B)return null;
+    const o={campaign_code:r.campaign_code||'unknown',grp:r.grp||'',created_at:r.created_at||'',answers:a,scores:scoreResponse(a)};
+    OPEN.forEach(([k])=>o[k]=(r[k]||'').trim());
+    return o;
+  }).filter(Boolean);
+}
+
+function sampleRows(){
+  const pick=(arr,wts)=>{let t=Math.random()*wts.reduce((p,q)=>p+q,0);for(let i=0;i<arr.length;i++){t-=wts[i];if(t<=0)return arr[i]}return arr[arr.length-1]};
+  const pickWords=(pool,n)=>shuffle(pool).slice(0,n);
+  const out=[];
+  const todayPool=[...W.Steady[0],...W.Steady[1],...W.Steady[1],...W.Connected[0],'Silos','Territorial','Conflict-avoidant','Defensive','Reactive','Caring','Family','Team'];
+  const neededPool=[...W.Connected[0],...W.Driven[0],'Candid','Open','Transparent','Trusting','Empowered','Respectful','Improving','Reflective','Consistent','Reliable'];
+  const comments={
+   open_results:['Proud of our community impact; worried about turnover.','Patient outcomes are strong in some clinics but not all.','We do great work but cannot always show it in numbers.','Engagement scores are flat.'],
+   open_behaviors:['People help each other within their department.','Approvals take weeks.','We avoid hard conversations in meetings.','Teams protect their own budgets.'],
+   open_accelerators:['A strong mission everyone believes in.','New leaders who listen.','Our improvement teams.'],
+   open_decelerators:['Too many approval steps.','Departments do not share information.','People are afraid to admit mistakes.'],
+   open_desired:['Leaders would say what they really think.','Teams would work across departments.','We would celebrate wins together.','Everyone would know our top goals.']};
+  for(let i=0;i<24;i++){
+    const A6=[];for(let b=0;b<6;b++){
+      const tm=pick(S,[3,1,6,2]);let tl=pick(S,[1,5,1,3]);if(tl===tm)tl=S[(S.indexOf(tm)+1)%4];
+      const nm=pick(S,[5,2,2,4]);let nl=pick(S,[1,4,3,1]);if(nl===nm)nl=S[(S.indexOf(nm)+2)%4];
+      A6.push({tm,tl,nm,nl});}
+    const Bv=[2,3,2,3,2,3,3,3,3].map(v=>Math.max(1,Math.min(5,v+pick([-1,0,1],[1,3,1]))));
+    const ans={A:A6,B:Bv,today:[...new Set(pickWords(todayPool,14))].slice(0,10),needed:[...new Set(pickWords(neededPool,14))].slice(0,10)};
+    const r={campaign_code:'sample-health',grp:i<7?'Leadership':(i<22?'Staff':'Board'),created_at:'2027-02-0'+(1+i%9)+'T15:00:00Z',answers:ans,scores:scoreResponse(ans)};
+    OPEN.forEach(([k])=>r[k]=Math.random()<.7?comments[k][i%comments[k].length]:'');
+    out.push(r);
+  }
+  return out;
+}
+
+function agg(rows){
+  const n=rows.length, mean=a=>a.reduce((p,q)=>p+q,0)/a.length, sd=a=>{const m=mean(a);return Math.sqrt(mean(a.map(x=>(x-m)**2)))};
+  const T={},N={},G={},SD={},OV={};
+  S.forEach(s=>{
+    const t=rows.map(r=>r.scores.today[s]),d=rows.map(r=>r.scores.needed[s]);
+    T[s]=Math.round(mean(t));N[s]=Math.round(mean(d));G[s]=N[s]-T[s];SD[s]=sd(t);
+    OV[s]=Math.round(100*rows.filter(r=>r.answers.today.some(w=>{const x=wordOf(w);return x&&x.d===s&&!x.h})).length/n);
+  });
+  const HL={},HSD={},CK={};
+  H.forEach(h=>{const v=rows.map(r=>r.scores.health[h]);HL[h]=mean(v);HSD[h]=sd(v);
+    const hp=rows.reduce((p,r)=>p+r.answers.today.filter(w=>{const x=wordOf(w);return x&&x.d===h&&x.h}).length,0);
+    const lp=rows.reduce((p,r)=>p+r.answers.today.filter(w=>{const x=wordOf(w);return x&&x.d===h&&!x.h}).length,0);
+    CK[h]={hp,lp};});
+  const tRank=S.slice().sort((a,b)=>T[b]-T[a]), nRank=S.slice().sort((a,b)=>N[b]-N[a]);
+  const gRank=S.slice().sort((a,b)=>G[b]-G[a]);
+  const hRank=H.slice().sort((a,b)=>HL[a]-HL[b]);
+  const flags=S.filter(s=>OV[s]>=30).sort((a,b)=>OV[b]-OV[a]);
+  const spread=[...S.filter(s=>SD[s]>=20),...H.filter(h=>HSD[h]>=1)];
+  return {n,T,N,G,SD,OV,HL,CK,tRank,nRank,build:gRank[0],letgo:G[gRank[3]]<0?gRank[3]:null,hRank,flags,spread};
+}
+
+function recKeys(a){
+  const k=['low-'+a.hRank[0],'build-'+a.build,a.flags.length?'over-'+a.flags[0]:'low-'+a.hRank[1]];
+  return k;
+}
+function renderRecPick(a){
+  const keys=recKeys(a);
+  $('recpick').innerHTML=keys.map((k,i)=>{const opts=LIB.rec[k];return `<div><label for="rp${i}">${esc(k.replace('low-','Low ').replace('build-','Build ').replace('over-','Overdone '))}</label><select id="rp${i}">${opts.map((o,j)=>`<option value="${j}">Action ${j+1}: ${esc(o.slice(0,60))}${o.length>60?'...':''}</option>`).join('')}</select></div>`}).join('');
+  keys.forEach((k,i)=>$('rp'+i).onchange=draw);
+}
+
+function map(a){
+  const pos=sc=>{const x=((sc.Pioneering+sc.Driven)-(sc.Connected+sc.Steady))/200,y=((sc.Connected+sc.Pioneering)-(sc.Steady+sc.Driven))/200;return [150+x*260,150-y*260].map(v=>Math.max(22,Math.min(278,v)))};
+  const [tx,ty]=pos(a.T),[nx,ny]=pos(a.N);
+  const q=(x,y,s)=>`<rect x="${x}" y="${y}" width="138" height="138" rx="8" fill="${COLORS[s]}" fill-opacity=".2" stroke="${COLORS[s]}" stroke-opacity=".6"/>`;
+  return `<svg viewBox="0 0 300 300" role="img" aria-label="Culture map showing today and the culture you need" style="width:100%;max-width:320px;display:block;margin:0 auto">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6B5BA6"/></marker></defs>
+  ${q(10,10,'Connected')}${q(152,10,'Pioneering')}${q(10,152,'Steady')}${q(152,152,'Driven')}
+  <g font-weight="800" font-size="14" fill="currentColor" text-anchor="middle"><text x="79" y="34">Connected</text><text x="221" y="34">Pioneering</text><text x="79" y="280">Steady</text><text x="221" y="280">Driven</text></g>
+  <line x1="${tx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#6B5BA6" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+  <circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="10" fill="#1F3556" stroke="#fff" stroke-width="3"/>
+  <circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="10" fill="#6B5BA6" stroke="#fff" stroke-width="3"/></svg>
+  <div class="legend"><span><i style="background:#1F3556"></i>Today</span><span><i style="background:#6B5BA6"></i>The culture you need</span></div>`;
+}
+
+const lines=id=>$(id).value.split('\n').map(s=>s.replace(/^\s*[-*•]\s*/,'').trim()).filter(Boolean);
+const roadCol=(label,id)=>{const l=lines(id);return `<div><b>${label}</b>${l.length?`<ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<span class="tbd">To be completed</span>'}</div>`};
+
+function current(){
+  const c=$('camp').value,g=$('grp').value;
+  let rows=ROWS.filter(r=>r.campaign_code===c);
+  if(g&&g!=='__all')rows=rows.filter(r=>r.grp===g);
+  return rows;
+}
+
+function fillGroups(){
+  const c=$('camp').value, rows=ROWS.filter(r=>r.campaign_code===c);
+  const counts={};rows.forEach(r=>{if(r.grp)counts[r.grp]=(counts[r.grp]||0)+1});
+  const ok=Object.keys(counts).filter(g=>counts[g]>=5), small=Object.keys(counts).filter(g=>counts[g]<5);
+  $('grp').innerHTML=`<option value="__all">Everyone (${rows.length})</option>`+ok.map(g=>`<option value="${esc(g)}">${esc(g)} (${counts[g]})</option>`).join('');
+  $('grpmsg').textContent=small.length?`Not shown, fewer than 5 responses: ${small.join(', ')}. Their answers are still included in "Everyone."`:'';
+  const ds=rows.map(r=>r.created_at.slice(0,10)).filter(Boolean).sort();
+  const fmt=d=>{const [y,m,dd]=d.split('-');return ['January','February','March','April','May','June','July','August','September','October','November','December'][+m-1]+' '+(+dd)+', '+y};
+  if(ds.length)$('dates').value=ds[0]===ds[ds.length-1]?fmt(ds[0]):fmt(ds[0])+' to '+fmt(ds[ds.length-1]);
+}
+
+function comments(rows){
+  const org=$('org').value||$('camp').value;
+  let t=`Culture ROADmap comments for ${org} (${rows.length} responses). Please draft a current and desired Culture ROADmap (Results, Observable behaviors, Accelerators, Decelerators) from these.\n`;
+  OPEN.forEach(([k,lab,q])=>{const c=shuffle(rows.map(r=>r[k]).filter(Boolean));t+=`\n${lab}: ${q}\n`+(c.length?c.map(x=>'- '+x.replace(/\s+/g,' ')).join('\n'):'- (no comments)')+'\n'});
+  return t;
+}
+
+function draw(){
+  const rows=current();
+  if(rows.length<5){$('rep').innerHTML='<p class="empty">At least 5 responses are needed to produce a report for this selection.</p>';$('comments').value='';return}
+  const a=agg(rows); $('comments').value=comments(rows);
+  if(!$('recpick').dataset.k||$('recpick').dataset.k!==recKeys(a).join()){renderRecPick(a);$('recpick').dataset.k=recKeys(a).join()}
+  const org=esc($('org').value||'Your organization'), inv=parseInt($('inv').value,10);
+  const g=$('grp').value, gl=g&&g!=='__all'?` · ${esc(g)}`:'';
+  const rate=inv>0?` of ${inv} invited (${Math.round(100*a.n/inv)}%)`:'';
+  const top=a.tRank[0], need=a.nRank[0];
+  const sum=`Today, ${org} reads as a <b>${top}</b> culture${a.flags.length?`, with signs that its ${a.flags[0]} side has been overdone`:''}. The culture you need is more <b>${a.build}</b>. The biggest barrier is <b>${a.hRank[0]}</b>, which scores ${a.HL[a.hRank[0]].toFixed(1)} out of 5.`;
+  const keys=recKeys(a), recs=keys.map((k,i)=>LIB.rec[k][+($('rp'+i)?.value||0)]||LIB.rec[k][0]);
+  $('rep').innerHTML=`
+  <section class="cover"><div class="k">Culture ROADmap Organization Assessment</div><h1>${org}${gl}</h1>
+  <p>${esc($('dates').value)}${$('dates').value?' · ':''}${a.n} respondents${rate}</p></section>
+
+  <section><h2>At a glance</h2><div class="glance"><div><p class="sum">${sum}</p></div><div>${map(a)}</div></div></section>
+
+  <section><h2>Style scores</h2>
+  <div class="bars">${S.map(s=>`<div class="r"><span><b>${s}</b></span><div class="b">
+   <div><u><i style="width:${a.T[s]}%;background:#1F3556"></i></u><span>${a.T[s]}</span></div>
+   <div><u><i style="width:${a.N[s]}%;background:#6B5BA6"></i></u><span>${a.N[s]}</span></div></div></div>`).join('')}</div>
+  <div class="legend" style="justify-content:flex-start"><span><i style="background:#1F3556"></i>Today</span><span><i style="background:#6B5BA6"></i>The culture you need</span></div></section>
+
+  <section><h2>Your culture today: ${top}</h2><p>${LIB.today[top]}</p>
+  ${a.flags.map(s=>`<div class="warn"><b>${LIB.over[s][0]}</b> ${a.OV[s]}% of respondents ${LIB.over[s][1]}</div>`).join('')}</section>
+
+  <section><h2>The culture you need: ${need}</h2><p>${LIB.needed[need]}</p></section>
+
+  <section><h2>What to build and what to let go</h2><div class="two">
+  <div class="box"><h3>${LIB.build[a.build][0]}</h3><p>${LIB.build[a.build][1]}</p><p class="small">${a.build} rises ${a.G[a.build]} points from today to the culture you need.</p></div>
+  ${a.letgo?`<div class="box"><h3>${LIB.letgo[a.letgo][0]}</h3><p>${LIB.letgo[a.letgo][1]}</p><p class="small">${a.letgo} falls ${-a.G[a.letgo]} points from today to the culture you need.</p></div>`:'<div class="box"><h3>Nothing major to let go</h3><p>No style is meant to shrink much. The work is mostly about building.</p></div>'}
+  </div></section>
+
+  <section><h2>Culture health</h2>
+  ${H.map(h=>{const v=a.HL[h],b=band(v);return `<h3>${h} <span class="band ${b===2?'low':''}">${BANDS[b]} · ${v.toFixed(1)} of 5</span></h3><p>${LIB.health[h][b]}</p><p class="small">In the word sort, people picked healthy ${h} words ${a.CK[h].hp} times and warning-sign words ${a.CK[h].lp} times.</p>`}).join('')}</section>
+
+  <section><h2>How much people agree</h2>
+  <p>A shared view of the culture makes change easier. When people see it very differently, that is worth understanding before acting.</p>
+  ${a.spread.length?a.spread.map(x=>`<p class="warn">People see <b>${x}</b> very differently. That often means different parts of the organization have different experiences, and it is worth understanding why.</p>`).join(''):'<p>Answers were broadly consistent across respondents.</p>'}</section>
+
+  <section><h2>Draft Culture ROADmap</h2>
+  <p>Built from your people’s own words. This is a starting point to refine with your leadership team.</p>
+  <h3>Current state</h3><div class="road">${roadCol('Results','cR')}${roadCol('Observable behaviors','cO')}${roadCol('Accelerators','cA')}${roadCol('Decelerators','cD')}</div>
+  <h3>Desired state</h3><div class="road">${roadCol('Results','dR')}${roadCol('Observable behaviors','dO')}${roadCol('Accelerators','dA')}${roadCol('Decelerators','dD')}</div></section>
+
+  <section><h2>Recommended next steps</h2><ol class="recs">${recs.map(r=>`<li>${esc(r)}</li>`).join('')}</ol></section>
+
+  <section class="ctaj"><h2>Next step with Jordan Johnson, Inc.</h2><p>Your draft Culture ROADmap is a starting point. In a facilitated Culture ROADmap session, your leadership team refines it, agrees on the behaviors that will define your culture, and builds the plan to get there.</p></section>
+
+  <section><h2>About this report</h2>
+  <p class="small">Each respondent picked the statements most and least like the culture today and the culture needed, rated nine culture health statements, chose words for both, and answered five open questions. Responses are anonymous, and no group of fewer than five people is reported. Style scores run from 0 to 100; health scores run from 1 to 5.</p>
+  <p class="small">Culture ROADmap was developed by Jan Johnson and Travis Lozier, Jordan Johnson, Inc. © ${new Date().getFullYear()} Jordan Johnson, Inc. Culture ROADmap is for organizational development. It is not designed or validated for hiring or other employment decisions.</p></section>`;
+}
+
+function loaded(rows,label){
+  ROWS=rows;
+  const codes=[...new Set(rows.map(r=>r.campaign_code))];
+  $('camp').innerHTML=codes.map(c=>`<option value="${esc(c)}">${esc(c)} (${rows.filter(r=>r.campaign_code===c).length})</option>`).join('');
+  $('loadmsg').textContent=`${label}: ${rows.length} responses loaded.`;
+  if(label==='Sample data'){$('org').value='Sample Health Ministry';$('inv').value='40';
+    $('cR').value='Strong community impact\nUneven outcomes across clinics\nFlat engagement and rising turnover';
+    $('cO').value='People help each other within departments\nApprovals take weeks\nHard conversations are avoided';
+    $('cA').value='A mission everyone believes in\nNew leaders who listen\nImprovement teams';
+    $('cD').value='Too many approval steps\nSilos between departments\nFear of admitting mistakes';
+    $('dR').value='Top-decile engagement and retention\nConsistent outcomes in every clinic';
+    $('dO').value='Leaders say what they really think\nTeams solve problems across departments\nWins are celebrated together';
+    $('dA').value='Clear organization-wide goals\nCross-department improvement teams';
+    $('dD').value='Tolerating avoided conversations\nApprovals that add no value';}
+  $('recpick').dataset.k='';fillGroups();draw();
+}
+
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  try{const rows=normalize(parseCSV(await f.text()));if(!rows.length){$('loadmsg').textContent='No responses found in that file. Make sure it is the org_responses export.';return}
+    loaded(rows,f.name)}catch(err){$('loadmsg').textContent='That file could not be read.'}};
+$('sample').onclick=()=>loaded(sampleRows(),'Sample data');
+$('camp').onchange=()=>{$('recpick').dataset.k='';fillGroups();draw()};
+$('grp').onchange=()=>{$('recpick').dataset.k='';draw()};
+['org','inv','dates','cR','cO','cA','cD','dR','dO','dA','dD'].forEach(id=>$(id).addEventListener('input',draw));
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('comments').value);$('copymsg').textContent='Copied.'}catch(e){$('comments').select();$('copymsg').textContent='Press Ctrl+C or Cmd+C to copy.'}};
+$('print').onclick=()=>{try{window.print()}catch(e){}};
+}
+</script>
+</body>
+</html>

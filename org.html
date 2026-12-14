@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Culture ROADmap Organization Assessment</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="The employee survey for the Culture ROADmap Organization Assessment. Staff anonymously pick the statements most and least like their culture today and the culture their organization needs, rate culture health, sort culture words, and answer five ROADmap questions. Navy header with a clean survey card.">
+<script src="config.js" onerror="void 0"></script>
+<script src="shared.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1726);--ink:light-dark(#1F3556,#e6ebf3);--soft:light-dark(#5A6475,#a8b2c3);--line:light-dark(#E3E8F0,#2a3548);--card:light-dark(#ffffff,#162033);--g:#1F3556;--gl:light-dark(#EEF1F6,#1b273b);--lime:#C9CF7E;--coral:#ED842D;--pick:light-dark(#1F3556,#a9b8dc);--pickink:light-dark(#ffffff,#0f1726);--purple:light-dark(#6B5BA6,#a99be0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",Avenir,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0 0 .4em;font-weight:800}
+button{font:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--g);color:#fff;padding:26px 0 24px}
+header .brand{font-weight:800;font-size:18px;color:#d6db9c}
+header h1{font-size:clamp(26px,5vw,38px);margin:6px 0 0}
+.bar{height:6px;background:rgba(255,255,255,.18);border-radius:3px;margin-top:18px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--lime);transition:width .3s}
+.note{font-size:13px;color:#c3cbe0;margin-top:10px}
+</style>
+<header><div class="wrap">
+<div class="brand">Culture ROADmap</div>
+<h1 id="orgname">Organization Assessment</h1>
+<div class="bar"><i id="prog"></i></div>
+<div class="note">Anonymous. Results are only reported for groups of five or more.</div>
+</div></header>
+
+<style>
+main{padding:26px 0 60px}
+.step-label{font-size:14px;font-weight:700;color:var(--soft);margin-bottom:6px}
+.lead{color:var(--soft);margin:0 0 18px;max-width:66ch}
+.row{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--card)}
+.row p{margin:0 0 10px;font-weight:600}
+.picks{display:flex;gap:18px;flex-wrap:wrap}
+.pk{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pk span{font-size:13px;color:var(--soft);width:7.2em}
+.tog{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.tog.on{background:var(--pick);color:var(--pickink);border-color:var(--pick)}
+.tog.least.on{background:var(--coral);border-color:var(--coral);color:#1F3556}
+.hrow{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.hrow p{margin:0;flex:1 1 260px;font-weight:600}
+.scale{display:flex;gap:6px}.scale .tog{width:48px;padding:0}
+.anchors{font-size:13px;color:var(--soft);margin:-2px 0 16px}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.chip.on{background:var(--pick);color:var(--pickink);border-color:var(--pick)}
+.count{font-weight:700;margin-bottom:12px}
+label{display:block;font-weight:700;margin:16px 0 6px}
+textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:84px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:22px;flex-wrap:wrap}
+.btn{min-height:46px;padding:0 22px;border-radius:8px;border:0;background:var(--g);color:#fff;font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.err{color:var(--coral);font-size:14px;min-height:1.4em;margin-top:8px;font-weight:600}
+.done{background:var(--gl);border-radius:14px;padding:26px}
+.done a{color:var(--purple);font-weight:700}
+.demo{font-size:13px;background:var(--gl);border-radius:8px;padding:8px 12px;margin-bottom:16px}
+</style>
+<main><div class="wrap" id="app"><p>Loading your organization's survey...</p></div></main>
+
+<script>
+{
+const {S,H,A,B,WORDS,OPEN,esc,shuffle,scoreResponse}=window.CR;
+const CFG=window.CR_CONFIG||{};
+const live=!!(CFG.supabaseUrl&&CFG.supabaseKey);
+const qs=new URLSearchParams(location.search);
+const code=(qs.get('c')||location.hash.slice(1)||'').trim().toLowerCase();
+const demo=code==='demo'||!live;
+const app=document.getElementById('app'), prog=document.getElementById('prog');
+let camp=null, st=0, ans, busy=false;
+const STEPS=['intro','A0','A1','A2','A3','A4','A5','B','C1','C2','D','done'];
+const reset=()=>{ans={grp:null,A:A.map(()=>({tm:null,tl:null,nm:null,nl:null})),order:A.map(()=>shuffle([0,1,2,3])),B:B.map(()=>null),today:[],needed:[],words:shuffle(WORDS.map(x=>x.w)),open:{}}};
+reset();
+
+async function api(path,body){
+  const r=await fetch(CFG.supabaseUrl+'/rest/v1/'+path,{method:'POST',headers:{apikey:CFG.supabaseKey,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const t=await r.text();return t?JSON.parse(t):null;
+}
+
+async function load(){
+  if(demo){camp={org_name:'Demo Organization',groups:['Leadership','Staff'],is_open:true};return start()}
+  if(!code){app.innerHTML='<h2>This survey link is missing its code.</h2><p class="lead">Please use the full link your organization sent you.</p>';return}
+  try{
+    const rows=await api('rpc/get_campaign',{p_code:code});
+    camp=rows&&rows[0];
+    if(!camp){app.innerHTML='<h2>We could not find this survey.</h2><p class="lead">Please check the link your organization sent you.</p>';return}
+    if(!camp.is_open){app.innerHTML='<h2>This survey is closed.</h2><p class="lead">Thank you for your interest. Your organization is no longer collecting responses.</p>';return}
+    start();
+  }catch(e){app.innerHTML='<h2>The survey could not load.</h2><p class="lead">Please check your connection and refresh the page.</p>'}
+}
+function start(){document.getElementById('orgname').textContent=camp.org_name;render()}
+
+const nav=(label)=>`<div class="err" id="err"></div><div class="nav"><button class="btn ghost" id="back">Back</button><button class="btn" id="next">${label||'Next'}</button></div>`;
+
+function render(){
+  const k=STEPS[st];prog.style.width=(st/(STEPS.length-1)*100)+'%';
+  let h='';
+  if(k==='intro'){
+    h=`${demo?'<div class="demo">Demo mode: answers are not saved.</div>':''}
+    <h2 style="font-size:clamp(24px,4vw,32px)">Help ${esc(camp.org_name)} understand its culture</h2>
+    <p class="lead">This survey takes about 15 minutes. You will describe two things: the culture as it is today, and the culture ${esc(camp.org_name)} needs to reach its goals. There are no right answers.</p>
+    <p class="lead">Your answers are anonymous. We do not ask for your name or email, and results are only reported for groups of five or more people.</p>
+    ${camp.groups&&camp.groups.length?`<label>Which group are you part of? (optional)</label><div class="words">${camp.groups.map(g=>`<button class="chip ${ans.grp===g?'on':''}" data-g="${esc(g)}" aria-pressed="${ans.grp===g}">${esc(g)}</button>`).join('')}<button class="chip ${ans.grp==='__none'?'on':''}" data-g="__none" aria-pressed="${ans.grp==='__none'}">Prefer not to say</button></div>`:''}
+    <div class="nav"><span></span><button class="btn" id="next">Start</button></div>`;
+  } else if(k[0]==='A'){
+    const i=+k[1], b=ans.A[i];
+    const pair=(s,mk,lk)=>`<button class="tog ${b[mk]===s?'on':''}" data-k="${mk}" data-s="${s}" aria-pressed="${b[mk]===s}">Most</button><button class="tog least ${b[lk]===s?'on':''}" data-k="${lk}" data-s="${s}" aria-pressed="${b[lk]===s}">Least</button>`;
+    h=`<div class="step-label">Part 1 of 4 · Set ${i+1} of 6</div>
+    <h2>Which statement is most like our culture, and which is least like it?</h2>
+    <p class="lead">Answer twice: once for the culture <b>today</b>, and once for the culture <b>we need</b> to reach our goals. In each column, pick one Most and one Least.</p>
+    ${ans.order[i].map(s=>`<div class="row"><p>${A[i][s]}</p><div class="picks">
+      <div class="pk"><span>Today</span>${pair(s,'tm','tl')}</div>
+      <div class="pk"><span>The culture we need</span>${pair(s,'nm','nl')}</div></div></div>`).join('')}${nav()}`;
+  } else if(k==='B'){
+    h=`<div class="step-label">Part 2 of 4</div><h2>How true is each statement here today?</h2>
+    <p class="lead">1 means rarely true and 5 means almost always true.</p>
+    ${B.map((b,j)=>`<div class="row hrow"><p>${b[1]}</p><div class="scale" role="group" aria-label="${esc(b[1])}">${[1,2,3,4,5].map(v=>`<button class="tog ${ans.B[j]===v?'on':''}" data-b="${j}" data-v="${v}" aria-pressed="${ans.B[j]===v}">${v}</button>`).join('')}</div></div>`).join('')}
+    <div class="anchors">1 Rarely · 2 Sometimes · 3 About half the time · 4 Often · 5 Almost always</div>${nav()}`;
+  } else if(k==='C1'||k==='C2'){
+    const t=k==='C1', list=t?ans.today:ans.needed;
+    h=`<div class="step-label">Part 3 of 4 · ${t?'Step 1 of 2':'Step 2 of 2'}</div>
+    <h2>${t?'Pick 10 words that describe our culture today.':'Now pick 10 words that describe the culture we need.'}</h2>
+    ${t?'':'<p class="lead">You can pick some of the same words if they belong in both.</p>'}
+    <div class="count">${list.length} of 10 picked</div>
+    <div class="words">${ans.words.map(w=>`<button class="chip ${list.includes(w)?'on':''}" data-w="${esc(w)}" aria-pressed="${list.includes(w)}">${esc(w)}</button>`).join('')}</div>${nav()}`;
+  } else if(k==='D'){
+    h=`<div class="step-label">Part 4 of 4</div><h2>In your own words</h2>
+    <p class="lead">These answers help build ${esc(camp.org_name)}’s Culture ROADmap. Each is optional, but even a sentence helps. Please leave out names.</p>
+    ${OPEN.map(([key,lab,q])=>`<label for="${key}">${lab}: ${q}</label><textarea id="${key}" maxlength="4000">${esc(ans.open[key]||'')}</textarea>`).join('')}
+    ${nav('Submit')}`;
+  } else {
+    h=`<div class="done"><h2>Thank you.</h2><p>Your answers ${demo?'would now be':'have been'} added to ${esc(camp.org_name)}’s Culture ROADmap.</p>
+    <p>Curious about your own culture style? <a href="index.html#assessment">Take the free Culture ROADmap Individual Profile</a>.</p></div>`;
+  }
+  app.innerHTML=h;window.scrollTo(0,0);bind();
+}
+
+function valid(){
+  const k=STEPS[st];
+  if(k[0]==='A'){const b=ans.A[+k[1]];if([b.tm,b.tl,b.nm,b.nl].includes(null))return 'In each column, pick one Most and one Least.'}
+  if(k==='B'&&ans.B.includes(null))return 'Please rate every statement.';
+  if((k==='C1'&&ans.today.length!==10)||(k==='C2'&&ans.needed.length!==10))return 'Pick exactly 10 words.';
+  return '';
+}
+
+async function submit(){
+  const names=ans.A.map(b=>({tm:S[b.tm],tl:S[b.tl],nm:S[b.nm],nl:S[b.nl]}));
+  const answers={A:names,B:ans.B,today:ans.today,needed:ans.needed};
+  const row={campaign_code:code,instrument_version:'v1',grp:ans.grp&&ans.grp!=='__none'?ans.grp:null,answers,scores:scoreResponse(answers)};
+  OPEN.forEach(([key])=>{const v=(ans.open[key]||'').trim();row[key]=v||null});
+  if(demo)return true;
+  await api('org_responses',row);return true;
+}
+
+function bind(){
+  const $=id=>document.getElementById(id), k=STEPS[st];
+  if($('back'))$('back').onclick=()=>{st--;render()};
+  if($('next'))$('next').onclick=async()=>{
+    const e=valid();if(e){$('err').textContent=e;return}
+    if(k==='D'){
+      if(busy)return;busy=true;$('next').textContent='Sending...';
+      try{await submit();st++;render()}catch(err){$('err').textContent='Your answers could not be sent. Please check your connection and click Submit again.';$('next').textContent='Submit'}
+      busy=false;return;
+    }
+    st++;render();
+  };
+  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{ans.grp=b.dataset.g;render()});
+  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
+    const o=ans.A[+k[1]], key=b.dataset.k, s=+b.dataset.s;
+    o[key]=s; const twin={tm:'tl',tl:'tm',nm:'nl',nl:'nm'}[key]; if(o[twin]===s)o[twin]=null;
+    const y=window.scrollY;render();window.scrollTo(0,y);
+  });
+  app.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{ans.B[+b.dataset.b]=+b.dataset.v;const y=window.scrollY;render();window.scrollTo(0,y)});
+  app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{
+    const list=k==='C1'?ans.today:ans.needed, w=b.dataset.w, i=list.indexOf(w);
+    if(i>=0)list.splice(i,1);else if(list.length<10)list.push(w);else{$('err').textContent='You have already picked 10. Unpick one to choose another.';return}
+    const y=window.scrollY;render();window.scrollTo(0,y);
+  });
+  OPEN.forEach(([key])=>{if($(key))$(key).oninput=e=>ans.open[key]=e.target.value});
+}
+load();
+}
+</script>
+</body>
+</html>
