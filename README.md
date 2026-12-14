@@ -36,3 +36,10 @@ In GitHub: Settings > Secrets and variables > Actions > New repository secret. A
 | supabase/schema-org.sql | Adds org_campaigns and org_responses with their security rules |
 
 To start a survey: Supabase > Table Editor > org_campaigns > Insert row. Set code (lowercase, no spaces, e.g. acme-2027), org_name, and optional groups. Send staff the link /org.html?c=acme-2027. Set is_open to false to close it.
+
+## Facilitator certification
+
+| File | What it does |
+| --- | --- |
+| certification.html | Certification page with research, two paths, toolkit, steps and interest form |
+| supabase/schema-cert.sql | Adds the cert_interest table for the interest form |
