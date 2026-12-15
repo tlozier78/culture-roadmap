@@ -1,7 +1,7 @@
 // Culture ROADmap Worker.
 // Serves the website files as before. Adds one private address, /api/lead-alert, that the
 // database calls when someone submits the pilot, certification or Coach Report form.
-// It then emails Travis and Jan through Resend.
+// It then emails the ALERT_TO address(es) in wrangler.jsonc through Resend.
 //
 // Settings (Cloudflare > Workers > culture-roadmap > Settings > Variables and secrets):
 //   RESEND_API_KEY  secret  API key from resend.com
