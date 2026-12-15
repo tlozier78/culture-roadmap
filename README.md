@@ -1,45 +1,49 @@
 # Culture ROADmap website
 
-Culture ROADmap was developed by Jan Johnson and Travis Lozier, Jordan Johnson, Inc.
+Culture ROADmap was developed by Jan Johnson and Travis Lozier, Jordan Johnson, Inc. Powered by Jordan Johnson, Inc.
 
-## What is here
+Live site: https://culture-roadmap.tlozier.workers.dev/
+
+## Pages
 
 | File | What it does |
 | --- | --- |
-| index.html | Landing page, Individual Profile survey and report |
-| privacy.html | Privacy notice (draft for legal review) |
-| config.js | Supabase address and public key |
-| supabase/schema.sql | Creates the database tables and security rules |
+| index.html | Home page, Individual Profile survey, free report, and the Coach Report |
+| org.html | Anonymous Organization Assessment survey. Link format: /org.html?c=CODE |
+| builder.html | JJI report builder for Organization Assessment leader reports (internal) |
+| certification.html | Facilitator certification page with interest form |
+| privacy.html | Privacy notice (have it reviewed before broad launch) |
+
+## Shared files
+
+| File | What it does |
+| --- | --- |
+| config.js | Supabase address, public key, and the coachPreview switch |
+| shared.js | Organization survey content, scoring and report text |
+| coach-content.js | All Coach Report text |
+| assets/ | Logos and the Five E's graphic |
 | .github/workflows/keepalive.yml | Daily job that keeps the free database from pausing |
 
-## How it runs
+## Database scripts (Supabase > SQL Editor, run in this order, each is safe to re-run)
 
-- Cloudflare Pages serves the site for free, rebuilding whenever this repository changes.
-- Supabase stores survey results and pilot requests. The website can add rows but cannot read them.
-- Reports are assembled in the browser from fixed text, so there is no AI cost per report.
+1. supabase/schema.sql: Individual Profile results, pilot requests, heartbeat
+2. supabase/schema-org.sql: Organization Assessment campaigns and responses
+3. supabase/schema-cert.sql: Facilitator certification interest list
+4. supabase/schema-coach.sql: Coach Report "Notify me" list
 
-## Viewing results
+The website can add rows but cannot read them. View data in Supabase > Table Editor and export to CSV.
 
-Supabase dashboard > Table Editor > individual_responses (or pilot_interest). Use Export to CSV for analysis.
+## Running an Organization Assessment
+
+1. Supabase > Table Editor > org_campaigns > Insert row: code (lowercase, no spaces, e.g. acme-2027), org_name, optional groups.
+2. Send staff the link /org.html?c=acme-2027.
+3. When it closes, set is_open to false, export org_responses to CSV, and load it in builder.html.
+4. Copy the comments into Claude to draft the Culture ROADmap, paste it back, and save the report as a PDF.
+
+## Coach Report ($19)
+
+Built and ready. Until checkout is connected, the free report collects "Notify me" requests in premium_interest. A sample is at /#coach-sample. Set coachPreview to true in config.js only when you want anyone to open the Coach Report on their own results. Next step: Stripe account, then checkout.
 
 ## Keep-alive setup
 
-In GitHub: Settings > Secrets and variables > Actions > New repository secret. Add SUPABASE_URL and SUPABASE_KEY with the same values as config.js.
-
-## Organization Assessment
-
-| File | What it does |
-| --- | --- |
-| org.html | Anonymous employee survey. Link format: /org.html?c=CODE |
-| builder.html | JJI report builder. Load the org_responses CSV export, paste the draft ROADmap, print to PDF |
-| shared.js | Survey content, scoring and report text used by both pages |
-| supabase/schema-org.sql | Adds org_campaigns and org_responses with their security rules |
-
-To start a survey: Supabase > Table Editor > org_campaigns > Insert row. Set code (lowercase, no spaces, e.g. acme-2027), org_name, and optional groups. Send staff the link /org.html?c=acme-2027. Set is_open to false to close it.
-
-## Facilitator certification
-
-| File | What it does |
-| --- | --- |
-| certification.html | Certification page with research, two paths, toolkit, steps and interest form |
-| supabase/schema-cert.sql | Adds the cert_interest table for the interest form |
+GitHub > Settings > Secrets and variables > Actions: SUPABASE_URL and SUPABASE_KEY, the same values as config.js.

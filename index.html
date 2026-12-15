@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Culture ROADmap Individual Profile</title>
 <script src="config.js" onerror="void 0"></script>
+<script src="coach-content.js"></script>
 <link rel="icon" type="image/png" href="assets/jji-flower.png">
 <meta name="claude:search" content="A prototype website for Culture ROADmap with a landing page explaining the four culture styles, the ROAD framework and an organization offering, plus the Individual Profile, a short workplace culture assessment. A person picks the statements most and least like their best workplace, rates their own habits, sorts culture words, and gets a full report on their culture style, blend, drains, friction points and health habits. Deep green header with a clean white survey card, similar to a DiSC style profile.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -329,6 +330,49 @@ ul.q{padding-left:1.2em;margin:6px 0 0}ul.q li{margin-bottom:6px}
 </style>
 
 
+<style>
+.crsample{display:inline-block;margin-top:14px;background:#ED842D;color:#1F3556;font-weight:800;font-size:13px;padding:3px 12px;border-radius:12px}
+ul.ck{list-style:none;padding:0;margin:8px 0 0}ul.ck li{position:relative;padding-left:26px;margin-bottom:8px;font-size:15px}
+ul.ck li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;background:#A5AE55}
+ul.ck li::after{content:"";position:absolute;left:5px;top:7px;width:5px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+ul.ck.x li::before{background:#ED842D}ul.ck.x li::after{left:5px;top:11px;width:6px;height:0;border-width:0 0 2px 0;transform:none}
+.rmap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+@media(max-width:640px){.rmap{grid-template-columns:minmax(0,1fr)}}
+.rmap>div{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--paper)}
+.rmap b{display:block;font-size:30px;line-height:1;color:var(--purple);font-weight:800}
+.rmap strong{display:block;margin:4px 0 6px}.rmap p{font-size:14px;margin:0 0 8px}
+.rmap .act{background:var(--gl);border-radius:8px;padding:8px 10px;margin:0}.rmap .act span{display:block;font-size:12px;font-weight:800;color:var(--purple)}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.cards3{grid-template-columns:minmax(0,1fr)}}
+.cards3 p{font-size:14px}.tipme{background:var(--gl);border-radius:8px;padding:8px 10px;margin:8px 0 0}
+.hab{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px;background:var(--paper)}
+.hab.focus{border:2px solid #ED842D}
+.hh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.hh h3{margin:0}.hh .pl{margin:0}
+.hcols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;font-size:14px}
+@media(max-width:640px){.hcols{grid-template-columns:minmax(0,1fr)}}
+.script{font-style:italic;background:var(--gl);border-radius:8px;padding:8px 10px}
+.weeks{display:grid;gap:12px;margin-top:12px}
+.wk{display:grid;grid-template-columns:76px minmax(0,1fr) 24px;gap:16px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--paper)}
+.wn{background:#1F3556;color:#fff;font-weight:800;border-radius:10px;text-align:center;padding:10px 4px;font-size:14px}
+.wk:nth-child(2) .wn{background:#6B5BA6}.wk:nth-child(3) .wn{background:#2E7D86}.wk:nth-child(4) .wn{background:#A5AE55;color:#1F3556}
+.wk h3{margin:0 0 4px}.wk p{margin:0 0 6px;font-size:15px}.hbit{font-size:13px!important;color:var(--soft)}
+.box{width:22px;height:22px;border:2px solid var(--line);border-radius:5px;display:block}
+.jr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+@media(max-width:640px){.jr{grid-template-columns:minmax(0,1fr)}}
+.jr div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--paper)}
+.jr p{font-weight:700;font-size:15px;margin:0 0 10px}.jr i{display:block;border-bottom:1px solid var(--line);height:26px}
+.upsell{margin-top:34px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.upsell .uh{background:#6B5BA6;color:#fff;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.upsell .uh h3{color:#fff;font-size:22px;margin:0}.upsell .uh small{display:block;color:#e4def5;font-weight:600}
+.upsell .price{font-size:34px;font-weight:800;line-height:1}
+.upsell .ub{padding:20px 24px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;background:var(--paper)}
+@media(max-width:640px){.upsell .ub{grid-template-columns:minmax(0,1fr)}}
+.upsell .act2{display:grid;gap:10px}
+.upsell .act2 a{text-align:center;color:var(--purple);font-weight:700}
+.upsell .umsg{font-size:14px;color:var(--soft);min-height:1.3em;margin:0}
+@media print{.ir .pg.z85{zoom:.84}.ir .pg.z88{zoom:.86}.ir .pg.z90{zoom:.9}.upsell{display:none!important}.wk,.hab,.rmap>div,.jr div{break-inside:avoid}.rmap{grid-template-columns:1fr 1fr}.cards3{grid-template-columns:repeat(3,1fr)}.hcols{grid-template-columns:1.2fr 1fr}.jr{grid-template-columns:1fr 1fr}}
+</style>
+
 <script>
 {
 const S=['Connected','Pioneering','Steady','Driven'];
@@ -403,7 +447,7 @@ Driven:['Clear goals, regular feedback on progress, and recognition tied to resu
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
-let st, ans;
+let st, ans, view="free", view2="", keep=null;
 const reset=()=>{st=0;ans={name:'',email:'',A:A.map(()=>({m:null,l:null})),order:A.map(()=>shuffle([0,1,2,3])),B:B.map(()=>null),best:[],drain:[],words:shuffle(WORDS.map(x=>x.w)),d1:'',d2:'',consent:false,optin:false,saved:false}};
 reset();
 const STEPS=['intro','A0','A1','A2','A3','A4','A5','B','C1','C2','D','R'];
@@ -467,7 +511,7 @@ function render(){
     <label for="d1">Think of a time you did your best work. What about that workplace made it possible?</label><textarea id="d1">${esc(ans.d1)}</textarea>
     <label for="d2">What is one thing a workplace can do that drains your energy?</label><textarea id="d2">${esc(ans.d2)}</textarea>
     <div class="nav"><button class="btn ghost" id="back">Back</button><button class="btn" id="next">See my report</button></div>`;
-  } else h=report();
+  } else h=view==="coach"?coachReport(view2==="sample"):report();
   app.innerHTML=h;document.getElementById('afoot').hidden=(k==='R');window.scrollTo(0,0);bind();
 }
 const nav=()=>`<div class="nav"><button class="btn ghost" id="back">Back</button><button class="btn" id="next">Next</button></div>`;
@@ -502,8 +546,19 @@ function bind(){
     const y=window.scrollY;render();window.scrollTo(0,y);
   });
   if($('copy'))$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('rep').innerText);$('cmsg').textContent='Copied.'}catch(e){$('cmsg').textContent='Copy is not available here.'}};
-  if($('again'))$('again').onclick=()=>{reset();render()};
+  if($('again'))$('again').onclick=()=>{reset();view='free';view2='';if(location.hash!=='#assessment')location.hash='assessment';else render()};
   if($('pdf'))$('pdf').onclick=()=>{try{window.print()}catch(e){}};
+  if($('opencoach'))$('opencoach').onclick=()=>{view='coach';view2='';render()};
+  if($('backfree'))$('backfree').onclick=()=>{if(view2==='sample'){location.hash='assessment';return}view='free';render()};
+  if($('notify'))$('notify').onclick=async()=>{
+    const m=$('umsg');
+    if(!live){m.textContent='This button is not connected in the prototype.';return}
+    if(!ans.email){m.textContent='Take the assessment first so we know where to reach you.';return}
+    $('notify').disabled=true;m.textContent='Saving...';
+    try{const ok=await insert('premium_interest',{email:ans.email.trim().toLowerCase(),response_id:ans.rid||null,primary_style:score().rank[0]});
+      m.textContent=ok?'Thank you. We will email you as soon as the Coach Report is available.':'Something went wrong. Please try again.';}
+    catch(e){m.textContent='Something went wrong. Please try again.'}
+    $('notify').disabled=false;};
 }
 
 function sample(){
@@ -591,12 +646,118 @@ function report(){
     <div class="c2 n"><div class="k">Before your next job</div><h3>Questions to ask an employer</h3><ul class="q">${L.ask[p].map(x=>`<li>${x}</li>`).join('')}</ul></div>
     <div class="c2 g"><div class="k">At work now</div><h3>Talking with your manager</h3><p><b>What to ask for:</b> ${L.mgr[p][0]}</p><p><b>A way to start:</b> ${L.mgr[p][1]}</p></div></div>
 
+  <div class="upsell"><div class="uh"><div><small>Go deeper</small><h3>Your Culture ROADmap Coach Report</h3></div><div class="price">$19</div></div>
+  <div class="ub"><ul class="ck">
+    <li>Your strengths, blind spots and how others may experience you</li>
+    <li>A personal Culture ROADmap with an action for each part</li>
+    <li>How to work with each of the other three styles</li>
+    <li>Practices and scripts for Candor, Trust and Learning</li>
+    <li>A culture-fit checklist for your next job or team</li>
+    <li>A week-by-week 30-day plan and journal prompts</li></ul>
+    <div class="act2">${(window.CR_CONFIG||{}).coachPreview?'<button class="btn" id="opencoach">Open my Coach Report (preview)</button>':'<button class="btn" id="notify">Notify me when it\u2019s available</button>'}
+    <a href="#coach-sample">See a sample Coach Report</a><p class="umsg" id="umsg"></p></div></div></div>
+
   <div class="icta"><div><h3>How does your organization compare?</h3><p>No culture style is better than another. A Culture ROADmap Organization Assessment shows where your organization’s culture is today, where it needs to go, and what is in the way.</p><a href="index.html#organizations">Learn about the Organization Assessment</a></div><img src="assets/five-es.png" alt="Five E's to Extraordinary"></div>
 
   <div class="ifoot"><p>Culture ROADmap was developed by Jan Johnson and Travis Lozier, Jordan Johnson, Inc. © 2026 Jordan Johnson, Inc. This report is for personal and professional development. It is not designed or validated for hiring or other employment decisions.</p><span class="pw">Powered by <img src="assets/jji-logo.png" alt="Jordan Johnson, Inc."></span></div>
   </div>
   </div>
   <div class="nav acts"><span><button class="btn" id="pdf">Save as PDF</button> <button class="btn ghost" id="copy">Copy report text</button><span class="copied" id="cmsg"></span></span><button class="btn ghost" id="again">Start over</button></div>`;
+}
+
+function coachReport(sampleView){
+  const C=window.CR_COACH;
+  const {sc,rank,hl,drains}=score(), p=rank[0], s2=rank[1], low=rank[3], gap=sc[p]-sc[s2];
+  const name=ans.name.trim(), nm=esc(name), cs=C.style[p], st1=L.style[p];
+  const isBlend=gap<=5, title=isBlend?`${p} and ${s2}`:p;
+  const COL={Connected:'#6B5BA6',Pioneering:'#ED842D',Steady:'#2E7D86',Driven:'#A5AE55'};
+  const focus=H.slice().sort((a,b)=>hl[a]-hl[b])[0], best=H.slice().sort((a,b)=>hl[b]-hl[a])[0];
+  document.title='Culture ROADmap Coach Report'+(name?', '+name:'');
+  const others=S.filter(s=>s!==p);
+  const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+  const hp=C.health[focus];
+  return `<div class="ir cr" id="rep">
+  <div class="pg">
+  <div class="icov"><div class="in" style="grid-template-columns:minmax(0,1fr)"><div>
+    <div class="brand">Culture ROADmap Coach Report<small>Powered by Jordan Johnson, Inc.</small></div>
+    ${sampleView?'<div class="crsample">Sample report</div>':''}
+    <div class="who">${nm?nm+', your':'Your'} 30-day guide to doing your best work</div>
+    <div class="style">${title}</div>
+    <div class="bar2" style="background:${COL[p]}"></div>
+    <p class="sum">${st1.tag} This report turns your results into practical steps: what to lean on, what to watch, how to work with others, and a plan for the next 30 days.</p>
+  </div></div>
+  <div class="pby">Powered by <img src="assets/jji-logo-white.png" alt="Jordan Johnson, Inc."></div><div class="strip"></div></div>
+  <div class="kp">
+    <div><small>Your style</small><strong>${title}</strong><span>Where you do your best work</span></div>
+    <div><small>Your focus habit</small><strong>${focus}</strong><span>${hl[focus].toFixed(1)} out of 5</span></div>
+    <div><small>Your strongest habit</small><strong>${best}</strong><span>${hl[best].toFixed(1)} out of 5</span></div>
+    <div><small>Possible friction</small><strong>${low}</strong><span>Cultures that lean ${low}</span></div>
+  </div>
+  <div class="isec c2 n"><div class="k">How to use this report</div><h3>Read it once, then use it weekly</h3>
+  <p>Start with your style and your personal Culture ROADmap. Then work through the 30-day plan one week at a time, using the scripts and journal prompts as you go. Come back to the culture-fit checklist whenever you consider a new role or team.</p></div>
+  </div>
+
+  <div class="pg">
+  <div class="isec" style="margin-top:0"><h2>Your style in depth: ${p}</h2><p>${st1.p}</p>
+  <div class="cards2">
+    <div class="c2 g"><div class="k">Lean on these</div><h3>Your strengths</h3><ul class="ck">${li(cs.strengths)}</ul></div>
+    <div class="c2 o"><div class="k">Watch for these</div><h3>Your blind spots</h3><ul class="ck x">${li(cs.blind)}</ul></div>
+  </div></div>
+  <div class="isec c2 p"><div class="k">How others may experience you</div><ul class="q">${li(cs.seen)}</ul></div>
+  <div class="callout"><b>When your style is overdone:</b> ${st1.over}</div>
+  </div>
+
+  <div class="pg">
+  <div class="isec" style="margin-top:0"><h2>Your personal Culture ROADmap</h2>
+  <p>The same four parts Jordan Johnson, Inc. uses with leadership teams, applied to you, with one action for each.</p>
+  <div class="rmap">
+    ${[['R','Results you value',st1.r,cs.road.R],['O','Observable behaviors you thrive around',st1.o,cs.road.O],['A','Accelerators that help you do your best',st1.a,cs.road.A],['D','Decelerators that hold you back',st1.d,cs.road.D]].map(([l,t,d,a])=>`<div><b>${l}</b><strong>${t}</strong><p>${d}</p><p class="act"><span>Put it to work</span>${a}</p></div>`).join('')}
+  </div></div>
+  </div>
+
+  <div class="pg">
+  <div class="isec" style="margin-top:0"><h2>Working with the other styles</h2>
+  <p>Most friction at work comes from styles meeting without understanding each other. Here is how to work well with each of the other three.</p>
+  <div class="cards3">${others.map(o=>`<div class="c2" style="border-top:4px solid ${COL[o]}"><div class="k">${o} colleagues</div><p>${C.work[o].how}</p><ul class="q">${li(C.work[o].tips)}</ul><p class="tipme"><b>From your ${p} style:</b> ${C.pair[p+'>'+o]}</p></div>`).join('')}</div></div>
+  </div>
+
+  <div class="pg z85">
+  <div class="isec" style="margin-top:0"><h2>Building healthy culture habits</h2>
+  <p>Your scores show how often you practice the habits that make any culture healthier. Your focus habit for the next 30 days is <b>${focus}</b>.</p>
+  ${H.map(h=>{const v=hl[h],b=band(v),x=C.health[h];return `<div class="hab ${h===focus?'focus':''}"><div class="hh"><h3>${h}${h===focus?' <span class="pl s2">Your focus</span>':''}</h3><span class="pl s${b}">${BANDS[b]} · ${v.toFixed(1)} of 5</span></div>
+    <p>${x.why}</p><div class="hcols"><div><b>Practices</b><ul class="q">${li(x.practices)}</ul></div><div><b>Try saying</b><p class="script">${x.script}</p><b>Reflect</b><p>${x.reflect}</p></div></div></div>`}).join('')}
+  </div></div>
+
+  <div class="pg">
+  <div class="isec" style="margin-top:0"><h2>Finding your fit</h2>
+  <p>Use this checklist when you consider a new job, team or organization. Culture is hard to see from outside, so look for evidence, not slogans.</p>
+  <div class="cards2">
+    <div class="c2 g"><div class="k">Green flags for a ${p} style</div><ul class="ck">${li(cs.green)}</ul></div>
+    <div class="c2 o"><div class="k">Red flags for a ${p} style</div><ul class="ck x">${li(cs.red)}</ul></div>
+  </div></div>
+  <div class="isec cards2">
+    <div class="c2 n"><div class="k">Ask in the interview</div><ul class="q">${li(L.ask[p])}</ul></div>
+    <div class="c2 o"><div class="k">What drains you</div>${drains.length?drains.map(s=>`<p><b>${L.drain[s][0]}</b> ${L.drain[s][1]}</p>`).join(''):'<p>You did not pick any warning-sign words as draining. Watch for the red flags above instead.</p>'}</div>
+  </div>
+  </div>
+
+  <div class="pg z88">
+  <div class="isec" style="margin-top:0"><h2>Your 30-day plan</h2>
+  <p>One focus each week. Check off each step as you go, and practice your ${focus} habit alongside it.</p>
+  <div class="weeks">${cs.weeks.map((w,i)=>{const [lab,...rest]=w.split(': ');return `<div class="wk"><div class="wn">Week ${i+1}</div><div><h3>${lab}</h3><p>${rest.join(': ')}</p><p class="hbit">${focus} habit: ${hp.practices[i%3]}</p></div><span class="box" aria-hidden="true"></span></div>`}).join('')}</div>
+  <div class="isec c2 p" style="margin-top:12px"><div class="k">Your Week 2 script: talking with your manager</div><p><b>What to ask for:</b> ${L.mgr[p][0]}</p><p><b>A way to start:</b> ${L.mgr[p][1]}</p></div>
+  <div class="callout"><b>After 30 days:</b> retake the Individual Profile and compare your habit scores. Small, steady changes show up faster than most people expect.</div></div>
+  </div>
+
+  <div class="pg z90">
+  <div class="isec" style="margin-top:0"><h2>Journal prompts</h2>
+  <p>Spend five minutes a week on one prompt. Patterns appear quickly when you write them down.</p>
+  <div class="jr">${[...cs.journal,...C.journal].map(q=>`<div><p>${q}</p><i></i><i></i></div>`).join('')}</div></div>
+  <div class="icta"><div><h3>Bring Culture ROADmap to your team</h3><p>Your style is one part of the picture. A Culture ROADmap Organization Assessment shows how your whole team or organization sees its culture today and what it needs to become.</p><a href="index.html#organizations">Learn about the Organization Assessment</a></div><img src="assets/five-es.png" alt="Five E's to Extraordinary"></div>
+  <div class="ifoot"><p>Culture ROADmap was developed by Jan Johnson and Travis Lozier, Jordan Johnson, Inc. © 2026 Jordan Johnson, Inc. This report is for personal and professional development. It is not designed or validated for hiring or other employment decisions.</p><span class="pw">Powered by <img src="assets/jji-logo.png" alt="Jordan Johnson, Inc."></span></div>
+  </div>
+  </div>
+  <div class="nav acts"><span><button class="btn" id="pdf">Save as PDF</button> <button class="btn ghost" id="backfree">Back to my free report</button></span><button class="btn ghost" id="again">Start over</button></div>`;
 }
 
 const CFG=window.CR_CONFIG||{};
@@ -609,8 +770,10 @@ async function insert(table,row){
 }
 function save(){
   if(ans.saved||!live)return;ans.saved=true;
+  try{ans.rid=crypto.randomUUID()}catch(e){ans.rid=null}
+  try{if(ans.rid)localStorage.setItem('cr_last_response',ans.rid)}catch(e){}
   const {sc,rank}=score();const blend=(sc[rank[0]]-sc[rank[1]])<=5?rank[0]+'+'+rank[1]:null;
-  insert('individual_responses',{instrument_version:'v1',first_name:ans.name.trim()||null,email:ans.email.trim().toLowerCase(),consent:ans.consent,marketing_opt_in:ans.optin,
+  insert('individual_responses',{...(ans.rid?{id:ans.rid}:{}),instrument_version:'v1',first_name:ans.name.trim()||null,email:ans.email.trim().toLowerCase(),consent:ans.consent,marketing_opt_in:ans.optin,
     answers:{A:ans.A.map(b=>({most:S[b.m],least:S[b.l]})),B:ans.B,best:ans.best,drain:ans.drain},scores:sc,primary_style:rank[0],blend,
     open_best:ans.d1.trim()||null,open_drain:ans.d2.trim()||null,source:location.hostname}).catch(()=>{});
 }
@@ -626,9 +789,11 @@ pf.addEventListener('submit',async e=>{
 const landing=document.getElementById('landing'), assess=document.getElementById('assess');
 function route(){
   const h=location.hash.slice(1);
-  const inApp=h==='assessment'||h==='sample';
+  const inApp=h==='assessment'||h==='sample'||h==='coach-sample';
   landing.hidden=inApp;assess.hidden=!inApp;
-  if(h==='sample'){sample();return}
+  if(h==='sample'){view='free';view2='';sample();return}
+  if(h==='coach-sample'){if(view2!=='sample'&&st===STEPS.length-1&&ans&&ans.email)keep={ans,st};view='coach';view2='sample';sample();return}
+  if(h==='assessment'&&view2==='sample'){view='free';view2='';if(keep){ans=keep.ans;st=keep.st;keep=null}}
   if(inApp){render();return}
   const el=h&&document.getElementById(h);
   if(el)el.scrollIntoView();else window.scrollTo(0,0);
