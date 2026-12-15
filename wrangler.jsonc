@@ -1,0 +1,11 @@
+// Cloudflare settings for the Culture ROADmap site.
+// The site is plain files, so Cloudflare serves them as-is. Files listed in .assetsignore are never published.
+{
+  "name": "culture-roadmap",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "."
+  },
+  // Lets Cloudflare build a preview link for the staging branch.
+  "previews": {}
+}
