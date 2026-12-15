@@ -1,0 +1,9 @@
+# Files that stay in GitHub but are never published on the website.
+.git
+.github
+.assetsignore
+wrangler.jsonc
+README.md
+scripts
+supabase
+node_modules

@@ -19,7 +19,7 @@ const jsFiles = fs.readdirSync(root).filter((f) => f.endsWith(".js"));
 // 1. Files the site and README depend on are present.
 const required = [
   "index.html", "organizations.html", "org.html", "builder.html", "certification.html", "privacy.html",
-  "config.js", "shared.js", "coach-content.js",
+  "config.js", "shared.js", "coach-content.js", "wrangler.jsonc", ".assetsignore",
   "supabase/schema.sql", "supabase/schema-org.sql", "supabase/schema-cert.sql", "supabase/schema-coach.sql",
 ];
 for (const f of required) if (!exists(f)) problems.push(`Missing file: ${f}`);

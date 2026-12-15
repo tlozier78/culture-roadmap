@@ -24,6 +24,7 @@ Live site: https://culture-roadmap.tlozier.workers.dev/
 | coach-content.js | All Coach Report text |
 | assets/ | Logos, the Five E's graphic, and the public sample leader report (sample-organization-report.pdf) with its preview image |
 | .github/workflows/keepalive.yml | Daily job that keeps the free database from pausing |
+| wrangler.jsonc and .assetsignore | Cloudflare settings. .assetsignore lists files that stay in GitHub but are never published on the website (database scripts, README, check files) |
 | .github/workflows/check-site.yml and scripts/check-site.mjs | Runs on every change: broken links and images, script errors, private keys in code, the coachPreview switch on main, and matching survey content between the individual and organization surveys |
 
 ## Database scripts (Supabase > SQL Editor, run in this order, each is safe to re-run)
