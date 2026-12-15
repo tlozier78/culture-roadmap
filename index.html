@@ -37,7 +37,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 @media(max-width:700px){.top nav a:not(.go){display:none}}
 </style>
 <div class="top"><div class="w2"><a class="logo" href="#home"><img src="assets/jji-flower.png" alt=""><span>Culture ROADmap<small>Powered by Jordan Johnson, Inc.</small></span></a>
-<nav><a href="#how">How it works</a><a href="#styles">The four styles</a><a href="#organizations">For organizations</a><a href="certification.html">Certification</a><a class="go" href="#assessment">Take the assessment</a></nav></div></div>
+<nav><a href="#how">How it works</a><a href="#styles">The four styles</a><a href="organizations.html">For organizations</a><a href="certification.html">Certification</a><a class="go" href="#assessment">Take the assessment</a></nav></div></div>
 <div class="strip"></div>
 
 <div id="landing">
@@ -154,16 +154,8 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 <section class="sec org" id="organizations"><div class="w2">
 <div><h2>For organizations</h2>
 <p class="intro">The Culture ROADmap Organization Assessment shows where your culture is today, where it needs to go to reach your goals, and what is standing in the way. It is built on the facilitated Culture ROADmap process Jordan Johnson, Inc. uses with leadership teams.</p>
-<form id="pilot" class="pform">
-<h3>Ask about the pilot program</h3>
-<label for="p_name">Name</label><input id="p_name" required autocomplete="name">
-<label for="p_email">Work email</label><input id="p_email" type="email" required autocomplete="email">
-<label for="p_org">Organization</label><input id="p_org" required autocomplete="organization">
-<label for="p_size">Number of employees</label><input id="p_size" inputmode="numeric">
-<label for="p_msg">Anything you would like us to know (optional)</label><textarea id="p_msg"></textarea>
-<button class="cta1 btnreset" type="submit">Send</button>
-<p class="pmsg" id="p_out" role="status"></p>
-</form></div>
+<div class="ctas" style="margin-top:6px"><a class="cta1" href="organizations.html">See how it works</a><a class="cta2" href="assets/sample-organization-report.pdf" target="_blank" rel="noopener">See a sample report</a></div>
+<p class="small" style="margin-top:16px"><a href="organizations.html#pilot" style="color:#d6db9c">Ask about the pilot program</a></p></div>
 <ul>
 <li><b>Today and tomorrow.</b> Your people describe the culture you have and the culture you need.</li>
 <li><b>A draft Culture ROADmap.</b> Results, Observable behaviors, Accelerators and Decelerators, built from your people's own words.</li>
@@ -196,7 +188,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 <div><div class="fpb">Powered by <img src="assets/jji-logo-white.png" alt="Jordan Johnson, Inc."></div>
 <p>Culture ROADmap was developed by Jan Johnson and Travis Lozier, Jordan Johnson, Inc. &copy; 2026 Jordan Johnson, Inc.</p>
 <p>Culture ROADmap is for personal and organizational development. It is not designed or validated for hiring or other employment decisions.</p></div>
-<div><b>Culture ROADmap</b><ul><li><a href="#assessment">Take the Individual Profile</a></li><li><a href="#organizations">Organization Assessment</a></li><li><a href="certification.html">Facilitator certification</a></li><li><a href="privacy.html">Privacy notice</a></li><li><a href="https://jordanjohnsoninc.com/">jordanjohnsoninc.com</a></li></ul></div>
+<div><b>Culture ROADmap</b><ul><li><a href="#assessment">Take the Individual Profile</a></li><li><a href="organizations.html">Organization Assessment</a></li><li><a href="certification.html">Facilitator certification</a></li><li><a href="privacy.html">Privacy notice</a></li><li><a href="https://jordanjohnsoninc.com/">jordanjohnsoninc.com</a></li></ul></div>
 </div></footer>
 </div>
 
@@ -657,7 +649,7 @@ function report(){
     <div class="act2">${(window.CR_CONFIG||{}).coachPreview?'<button class="btn" id="opencoach">Open my Coach Report (preview)</button>':'<button class="btn" id="notify">Notify me when it\u2019s available</button>'}
     <a href="#coach-sample">See a sample Coach Report</a><p class="umsg" id="umsg"></p></div></div></div>
 
-  <div class="icta"><div><h3>How does your organization compare?</h3><p>No culture style is better than another. A Culture ROADmap Organization Assessment shows where your organization’s culture is today, where it needs to go, and what is in the way.</p><a href="index.html#organizations">Learn about the Organization Assessment</a></div><img src="assets/five-es.png" alt="Five E's to Extraordinary"></div>
+  <div class="icta"><div><h3>How does your organization compare?</h3><p>No culture style is better than another. A Culture ROADmap Organization Assessment shows where your organization’s culture is today, where it needs to go, and what is in the way.</p><a href="organizations.html">Learn about the Organization Assessment</a></div><img src="assets/five-es.png" alt="Five E's to Extraordinary"></div>
 
   <div class="ifoot"><p>Culture ROADmap was developed by Jan Johnson and Travis Lozier, Jordan Johnson, Inc. © 2026 Jordan Johnson, Inc. This report is for personal and professional development. It is not designed or validated for hiring or other employment decisions.</p><span class="pw">Powered by <img src="assets/jji-logo.png" alt="Jordan Johnson, Inc."></span></div>
   </div>
@@ -753,7 +745,7 @@ function coachReport(sampleView){
   <div class="isec" style="margin-top:0"><h2>Journal prompts</h2>
   <p>Spend five minutes a week on one prompt. Patterns appear quickly when you write them down.</p>
   <div class="jr">${[...cs.journal,...C.journal].map(q=>`<div><p>${q}</p><i></i><i></i></div>`).join('')}</div></div>
-  <div class="icta"><div><h3>Bring Culture ROADmap to your team</h3><p>Your style is one part of the picture. A Culture ROADmap Organization Assessment shows how your whole team or organization sees its culture today and what it needs to become.</p><a href="index.html#organizations">Learn about the Organization Assessment</a></div><img src="assets/five-es.png" alt="Five E's to Extraordinary"></div>
+  <div class="icta"><div><h3>Bring Culture ROADmap to your team</h3><p>Your style is one part of the picture. A Culture ROADmap Organization Assessment shows how your whole team or organization sees its culture today and what it needs to become.</p><a href="organizations.html">Learn about the Organization Assessment</a></div><img src="assets/five-es.png" alt="Five E's to Extraordinary"></div>
   <div class="ifoot"><p>Culture ROADmap was developed by Jan Johnson and Travis Lozier, Jordan Johnson, Inc. © 2026 Jordan Johnson, Inc. This report is for personal and professional development. It is not designed or validated for hiring or other employment decisions.</p><span class="pw">Powered by <img src="assets/jji-logo.png" alt="Jordan Johnson, Inc."></span></div>
   </div>
   </div>
@@ -777,15 +769,7 @@ function save(){
     answers:{A:ans.A.map(b=>({most:S[b.m],least:S[b.l]})),B:ans.B,best:ans.best,drain:ans.drain},scores:sc,primary_style:rank[0],blend,
     open_best:ans.d1.trim()||null,open_drain:ans.d2.trim()||null,source:location.hostname}).catch(()=>{});
 }
-const pf=document.getElementById('pilot');
-pf.addEventListener('submit',async e=>{
-  e.preventDefault();const out=document.getElementById('p_out');const v=id=>document.getElementById(id).value.trim();
-  if(!live){out.textContent='This form is not connected yet in the prototype.';return}
-  out.textContent='Sending...';
-  try{const ok=await insert('pilot_interest',{name:v('p_name'),email:v('p_email').toLowerCase(),organization:v('p_org'),employees:v('p_size')||null,message:v('p_msg')||null});
-    out.textContent=ok?'Thank you. We will be in touch soon.':'Something went wrong. Please try again.';if(ok)pf.reset();}
-  catch(err){out.textContent='Something went wrong. Please try again.'}
-});
+
 const landing=document.getElementById('landing'), assess=document.getElementById('assess');
 function route(){
   const h=location.hash.slice(1);

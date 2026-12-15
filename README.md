@@ -9,6 +9,7 @@ Live site: https://culture-roadmap.tlozier.workers.dev/
 | File | What it does |
 | --- | --- |
 | index.html | Home page, Individual Profile survey, free report, and the Coach Report |
+| organizations.html | For organizations page: why culture matters, process map, sample report, pilot form |
 | org.html | Anonymous Organization Assessment survey. Link format: /org.html?c=CODE |
 | builder.html | JJI report builder for Organization Assessment leader reports (internal) |
 | certification.html | Facilitator certification page with interest form |
@@ -21,7 +22,7 @@ Live site: https://culture-roadmap.tlozier.workers.dev/
 | config.js | Supabase address, public key, and the coachPreview switch |
 | shared.js | Organization survey content, scoring and report text |
 | coach-content.js | All Coach Report text |
-| assets/ | Logos and the Five E's graphic |
+| assets/ | Logos, the Five E's graphic, and the public sample leader report (sample-organization-report.pdf) with its preview image |
 | .github/workflows/keepalive.yml | Daily job that keeps the free database from pausing |
 
 ## Database scripts (Supabase > SQL Editor, run in this order, each is safe to re-run)
