@@ -1,10 +1,18 @@
 // Cloudflare settings for the Culture ROADmap site.
-// The site is plain files, so Cloudflare serves them as-is. Files listed in .assetsignore are never published.
+// Website files are served as-is. Files listed in .assetsignore are never published.
+// worker.js only handles /api/ addresses (lead alerts); everything else goes straight to the files.
 {
   "name": "culture-roadmap",
   "compatibility_date": "2026-12-08",
+  "main": "worker.js",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "ALERT_TO": "tlozier@jordanjohnsoninc.com, jjohnson@jordanjohnsoninc.com",
+    "ALERT_FROM": "Culture ROADmap <alerts@notify.jordanjohnsoninc.com>"
   },
   // Lets Cloudflare build a preview link for the staging branch.
   "previews": {}

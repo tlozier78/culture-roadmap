@@ -7,3 +7,4 @@ README.md
 scripts
 supabase
 node_modules
+worker.js
