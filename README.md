@@ -55,7 +55,7 @@ GitHub > Settings > Secrets and variables > Actions: SUPABASE_URL and SUPABASE_K
 
 ## Lead alerts
 
-New pilot requests, certification interest and Coach Report "Notify me" requests are emailed to Travis and Jan, with Reply-To set to the person who submitted.
+New pilot requests, certification interest and Coach Report "Notify me" requests are emailed to Travis (add Jan later by editing ALERT_TO), with Reply-To set to the person who submitted.
 
 How it works: the database calls the site's Worker at /api/lead-alert with a shared password, and the Worker sends the email through Resend from alerts@notify.jordanjohnsoninc.com.
 

@@ -11,7 +11,7 @@
     "run_worker_first": ["/api/*"]
   },
   "vars": {
-    "ALERT_TO": "tlozier@jordanjohnsoninc.com, jjohnson@jordanjohnsoninc.com",
+    "ALERT_TO": "tlozier@jordanjohnsoninc.com",
     "ALERT_FROM": "Culture ROADmap <alerts@notify.jordanjohnsoninc.com>"
   },
   // Lets Cloudflare build a preview link for the staging branch.
