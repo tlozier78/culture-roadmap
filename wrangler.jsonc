@@ -12,7 +12,7 @@
   },
   "vars": {
     "ALERT_TO": "tlozier@jordanjohnsoninc.com",
-    "ALERT_FROM": "Culture ROADmap <alerts@notify.jordanjohnsoninc.com>"
+    "ALERT_FROM": "Culture ROADmap <onboarding@resend.dev>"
   },
   // Lets Cloudflare build a preview link for the staging branch.
   "previews": {}

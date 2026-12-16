@@ -57,10 +57,10 @@ GitHub > Settings > Secrets and variables > Actions: SUPABASE_URL and SUPABASE_K
 
 New pilot requests, certification interest and Coach Report "Notify me" requests are emailed to Travis (add Jan later by editing ALERT_TO), with Reply-To set to the person who submitted.
 
-How it works: the database calls the site's Worker at /api/lead-alert with a shared password, and the Worker sends the email through Resend from alerts@notify.jordanjohnsoninc.com.
+How it works: the database calls the site's Worker at /api/lead-alert with a shared password, and the Worker sends the email through Resend. For now it sends from Resend's built-in address (onboarding@resend.dev), which only delivers to the email on the Resend account, so ALERT_TO must stay tlozier@jordanjohnsoninc.com. To add Jan or email customers, verify a domain in Resend and change ALERT_FROM.
 
 Setup (one time):
-1. Resend (resend.com, free plan): add the domain notify.jordanjohnsoninc.com, add the DNS records Resend shows at the jordanjohnsoninc.com DNS host, and wait for Verified. Create an API key with sending access.
+1. Resend (resend.com, free plan): sign up with tlozier@jordanjohnsoninc.com and create an API key with sending access. No domain setup is needed while alerts go only to that address.
 2. Cloudflare > Workers > culture-roadmap > Settings > Variables and secrets: add RESEND_API_KEY (Secret) and ALERT_SECRET (Secret, a long random password).
 3. Supabase > SQL Editor: paste supabase/schema-alerts.sql, replace PASTE_ALERT_SECRET_HERE with the same ALERT_SECRET, and run. Do not save that edited copy anywhere.
 
