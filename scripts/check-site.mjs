@@ -19,8 +19,8 @@ const jsFiles = fs.readdirSync(root).filter((f) => f.endsWith(".js"));
 // 1. Files the site and README depend on are present.
 const required = [
   "index.html", "organizations.html", "org.html", "builder.html", "certification.html", "privacy.html",
-  "config.js", "shared.js", "coach-content.js", "wrangler.jsonc", ".assetsignore",
-  "supabase/schema.sql", "supabase/schema-org.sql", "supabase/schema-cert.sql", "supabase/schema-coach.sql",
+  "config.js", "shared.js", "coach-content.js", "wrangler.jsonc", ".assetsignore", "worker.js",
+  "supabase/schema.sql", "supabase/schema-org.sql", "supabase/schema-cert.sql", "supabase/schema-coach.sql", "supabase/schema-alerts.sql",
 ];
 for (const f of required) if (!exists(f)) problems.push(`Missing file: ${f}`);
 
@@ -55,11 +55,15 @@ for (const file of htmlFiles) {
 }
 
 // 4. No private keys in the code. The Supabase publishable key is fine; these are not.
-const secretPatterns = [/sb_secret_/, /service_role/i, /sk_live_[0-9a-z]/i, /sk_test_[0-9a-z]/i, /whsec_[0-9a-z]/i];
+const secretPatterns = [/sb_secret_/, /service_role/i, /sk_live_[0-9a-z]/i, /sk_test_[0-9a-z]/i, /whsec_[0-9a-z]/i, /\bre_[A-Za-z0-9_]{20,}/];
 for (const f of [...htmlFiles, ...jsFiles]) {
   const text = read(f);
   for (const p of secretPatterns) if (p.test(text)) problems.push(`${f}: looks like it contains a private key (${p}). Keys belong in Cloudflare or GitHub secrets.`);
 }
+
+// 4b. The alerts script must keep its placeholder; the real password lives only in Supabase and Cloudflare.
+if (exists("supabase/schema-alerts.sql") && !read("supabase/schema-alerts.sql").includes("'PASTE_ALERT_SECRET_HERE')"))
+  problems.push("supabase/schema-alerts.sql: the alert password placeholder was replaced. Put the real password only in Supabase, never in GitHub.");
 
 // 5. The Coach Report preview switch is off on the live site.
 const branch = process.env.GITHUB_REF_NAME || "";

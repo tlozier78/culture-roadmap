@@ -24,6 +24,7 @@ Live site: https://culture-roadmap.tlozier.workers.dev/
 | coach-content.js | All Coach Report text |
 | assets/ | Logos, the Five E's graphic, and the public sample leader report (sample-organization-report.pdf) with its preview image |
 | .github/workflows/keepalive.yml | Daily job that keeps the free database from pausing |
+| worker.js | Serves the site and handles /api/lead-alert, which emails Travis and Jan when a pilot, certification or Coach Report form comes in |
 | wrangler.jsonc and .assetsignore | Cloudflare settings. .assetsignore lists files that stay in GitHub but are never published on the website (database scripts, README, check files) |
 | .github/workflows/check-site.yml and scripts/check-site.mjs | Runs on every change: broken links and images, script errors, private keys in code, the coachPreview switch on main, and matching survey content between the individual and organization surveys |
 
@@ -33,6 +34,7 @@ Live site: https://culture-roadmap.tlozier.workers.dev/
 2. supabase/schema-org.sql: Organization Assessment campaigns and responses
 3. supabase/schema-cert.sql: Facilitator certification interest list
 4. supabase/schema-coach.sql: Coach Report "Notify me" list
+5. supabase/schema-alerts.sql: email alerts for new leads (replace the password placeholder in Supabase only, never in GitHub)
 
 The website can add rows but cannot read them. View data in Supabase > Table Editor and export to CSV.
 
@@ -50,3 +52,16 @@ Built and ready. Until checkout is connected, the free report collects "Notify m
 ## Keep-alive setup
 
 GitHub > Settings > Secrets and variables > Actions: SUPABASE_URL and SUPABASE_KEY, the same values as config.js.
+
+## Lead alerts
+
+New pilot requests, certification interest and Coach Report "Notify me" requests are emailed to Travis (add Jan later by editing ALERT_TO), with Reply-To set to the person who submitted.
+
+How it works: the database calls the site's Worker at /api/lead-alert with a shared password, and the Worker sends the email through Resend from alerts@notify.jordanjohnsoninc.com.
+
+Setup (one time):
+1. Resend (resend.com, free plan): add the domain notify.jordanjohnsoninc.com, add the DNS records Resend shows at the jordanjohnsoninc.com DNS host, and wait for Verified. Create an API key with sending access.
+2. Cloudflare > Workers > culture-roadmap > Settings > Variables and secrets: add RESEND_API_KEY (Secret) and ALERT_SECRET (Secret, a long random password).
+3. Supabase > SQL Editor: paste supabase/schema-alerts.sql, replace PASTE_ALERT_SECRET_HERE with the same ALERT_SECRET, and run. Do not save that edited copy anywhere.
+
+To change who gets alerts, edit ALERT_TO in wrangler.jsonc.
